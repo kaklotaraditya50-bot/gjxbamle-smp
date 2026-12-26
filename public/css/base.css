@@ -1548,6 +1548,63 @@ main {
 }
 
 /* --------------------------------------------------------------------------
+   Mobile / low-power performance
+   Android GPUs choke on animated blur layers, big backdrop-filter radii and
+   the SVG refraction filters (liquid-glass.js disables those on touch and
+   adds .lg-mobile). Everything here trades a little fidelity for smooth
+   scrolling on phones.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 680px), (pointer: coarse) {
+  /* Orbs: freeze the drift and drop will-change so the blurred layer is
+     rasterized once instead of being re-composited every frame. */
+  .atmosphere__orb--1,
+  .atmosphere__orb--2,
+  .atmosphere__orb--3 {
+    animation: none !important;
+    will-change: auto;
+    filter: blur(18px);
+  }
+
+  /* Cheaper backdrop blurs — radius roughly halved everywhere. */
+  .glass,
+  .glass--soft {
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    backdrop-filter: blur(8px) saturate(140%);
+  }
+
+  .glass--solid {
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+  }
+
+  .app-bar {
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+  }
+
+  /* Tab bar + sheet sit above constantly-scrolling content — they were the
+     most expensive surfaces on Android (26–30px blur over the whole width). */
+  .tab-bar {
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(150%);
+  }
+
+  .mobile-sheet {
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    background: rgba(252, 253, 255, 0.96);
+  }
+
+  /* pulseRing animates box-shadow → full repaint every frame (not
+     composited). Freeze it on mobile; the dot stays solid green. */
+  .status-dot {
+    animation: none !important;
+    box-shadow: 0 0 0 3px rgba(15, 157, 88, 0.22);
+  }
+}
+
+/* --------------------------------------------------------------------------
    Motion / contrast preferences
    -------------------------------------------------------------------------- */
 

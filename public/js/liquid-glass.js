@@ -16,12 +16,22 @@
     root.classList.add('no-lg-refract');
     return;
   }
+
+  /* Refraction filters are GPU-killers on mobile/touch devices — Android
+     phones render each displacement map on every composited frame. Skip
+     them entirely there and keep the cheap CSS blur fallback. */
+  var coarse = window.matchMedia('(pointer: coarse)').matches;
+  var isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  if (coarse || isMobileUA) {
+    root.classList.add('no-lg-refract', 'lg-mobile');
+    return;
+  }
   root.classList.add('lg-refract');
 
   var mqSmall = window.matchMedia('(max-width: 680px)');
   var lowPower = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
-  var MAX_LENSES = lowPower ? 30 : 70;
-  var MAX_LENSES_SMALL = lowPower ? 6 : 16;
+  var MAX_LENSES = lowPower ? 24 : 56;
+  var MAX_LENSES_SMALL = lowPower ? 4 : 10;
   var svgNS = 'http://www.w3.org/2000/svg';
   var defs = null;
   var cache = new Map();
