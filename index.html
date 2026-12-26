@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GJ SMP — Minecraft Server</title>
+<meta name="description" content="GJ SMP Minecraft Server — SkyWars, BedWars, Survival, Lifesteal and more. Play now!">
+<link rel="preload" as="image" href="gjsmp%20poster.jpeg">
+<style>
+*,::after,::before{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;background:#0a0a0f;color:#e2e8f0;line-height:1.6;overflow-x:hidden}
+a{color:#4ade80;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+:root{--green:#4ade80;--green-dim:#22c55e;--gold:#f59e0b;--cyan:#22d3ee;--red:#ef4444;--bg:#0a0a0f;--card:rgba(255,255,255,.04);--card-border:rgba(255,255,255,.06);--radius:16px;--nav-h:64px}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;width:100%;height:var(--nav-h);background:rgba(10,10,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);z-index:1000}
+nav .logo{font-size:1.25rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px;cursor:pointer}
+nav .logo span{color:var(--green)}
+nav .nav-links{display:flex;gap:clamp(8px,2vw,24px);list-style:none;font-size:.875rem;font-weight:500}
+nav .nav-links a{color:#94a3b8;transition:color .2s;padding:4px 0;cursor:pointer}
+nav .nav-links a:hover{color:var(--green)}
+nav .nav-links .dropdown{position:relative}
+nav .nav-links .dropdown-menu{display:none;position:absolute;top:100%;left:0;background:rgba(10,10,15,.96);backdrop-filter:blur(12px);border:1px solid var(--card-border);border-radius:12px;padding:8px;min-width:200px;z-index:100}
+nav .nav-links .dropdown:hover .dropdown-menu{display:flex;flex-direction:column}
+nav .nav-links .dropdown-menu a{padding:8px 14px;border-radius:8px;font-size:.82rem}
+nav .nav-links .dropdown-menu a:hover{background:rgba(255,255,255,.06)}
+.mobile-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.mobile-toggle span{width:24px;height:2px;background:#e2e8f0;border-radius:2px;transition:.3s}
+
+/* ===== PAGE SYSTEM ===== */
+.page{display:none;padding-top:var(--nav-h);min-height:100vh}
+.page.active{display:block}
+.page-exit{animation:pageOut .25s ease}
+.page-enter{animation:pageIn .3s ease}
+@keyframes pageOut{0%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(-20px)}}
+@keyframes pageIn{0%{opacity:0;transform:translateX(20px)}100%{opacity:1;transform:translateX(0)}}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(74,222,128,.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 50%,rgba(34,211,238,.05) 0%,transparent 50%);pointer-events:none}
+.hero .server-logo{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--green);box-shadow:0 0 40px rgba(74,222,128,.2);margin-bottom:24px}
+.hero h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:900;color:#fff;letter-spacing:-1px}
+.hero h1 span{color:var(--green)}
+.hero .tagline{font-size:clamp(1rem,2vw,1.25rem);color:#94a3b8;margin:12px 0 24px;max-width:600px}
+.hero .server-ip{display:inline-flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--card-border);padding:12px 28px;border-radius:100px;font-size:1.1rem;font-weight:600;color:#fff;margin-bottom:32px;cursor:pointer;transition:.2s;-webkit-user-select:all;user-select:all}
+.hero .server-ip:hover{background:rgba(255,255,255,.08);border-color:var(--green)}
+.hero .server-ip .copy-badge{font-size:.7rem;background:var(--green);color:#0a0a0f;padding:2px 10px;border-radius:100px;font-weight:700}
+.hero .cta-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 36px;border-radius:100px;font-weight:600;font-size:1rem;border:none;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--green);color:#0a0a0f}
+.btn-primary:hover{background:#6ee7a0;transform:translateY(-2px);box-shadow:0 8px 30px rgba(74,222,128,.3)}
+.btn-secondary{background:var(--card);color:#e2e8f0;border:1px solid var(--card-border)}
+.btn-secondary:hover{background:rgba(255,255,255,.08);border-color:var(--green);transform:translateY(-2px)}
+
+/* ===== PAGE HEADER ===== */
+.page-header{background:linear-gradient(180deg,#0f1611 0%,var(--bg) 100%);padding:120px clamp(16px,4vw,80px) 60px;text-align:center}
+.page-header h1{font-size:clamp(2rem,4vw,3.5rem);font-weight:900;color:#fff}
+.page-header p{color:#64748b;max-width:600px;margin:12px auto 0;font-size:1.05rem}
+.page-header .page-icon{font-size:3.5rem;margin-bottom:12px}
+
+/* ===== SECTION ===== */
+section{padding:80px clamp(16px,4vw,80px)}
+.section-label{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--green);font-weight:600;margin-bottom:8px}
+.section-title{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;color:#fff;margin-bottom:16px}
+.section-desc{color:#64748b;max-width:600px;margin-bottom:48px;font-size:1.05rem}
+.container{max-width:1200px;margin:0 auto}
+
+/* ===== GAME BANNER ===== */
+.game-banner{position:relative;border-radius:var(--radius);overflow:hidden;padding:80px 48px;margin-bottom:48px;min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.game-banner .game-bg{position:absolute;inset:0;z-index:0}
+.game-banner .game-banner-icon{font-size:4rem;margin-bottom:12px;position:relative;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.game-banner h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;color:#fff;position:relative;z-index:1;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.game-banner p{color:rgba(255,255,255,.8);max-width:500px;margin:8px auto 0;position:relative;z-index:1;font-size:1.05rem;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.game-banner .game-badge{position:relative;z-index:1;margin-top:16px;display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.game-badge span{background:rgba(0,0,0,.4);backdrop-filter:blur(4px);padding:6px 16px;border-radius:100px;font-size:.82rem;color:#fff;border:1px solid rgba(255,255,255,.1)}
+.game-banner .game-shape{position:absolute;z-index:0;border-radius:50%;opacity:.12;pointer-events:none}
+.game-banner .game-shape:nth-child(2){width:300px;height:300px;top:-80px;right:-60px}
+.game-banner .game-shape:nth-child(3){width:200px;height:200px;bottom:-40px;left:-40px}
+
+/* ===== CONTENT GRID ===== */
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px}
+.content-grid.single{grid-template-columns:1fr}
+.content-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:32px}
+.content-card h3{color:#fff;font-size:1.15rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.content-card p,.content-card li{color:#94a3b8;font-size:.92rem;line-height:1.7}
+.content-card ul{list-style:none;padding:0}
+.content-card ul li{padding:6px 0;padding-left:24px;position:relative}
+.content-card ul li::before{content:'\25B8';position:absolute;left:0;color:var(--green)}
+.tip-list li::before{content:'\D83D\DCA1'!important;color:var(--gold)!important}
+@media(max-width:768px){.content-grid{grid-template-columns:1fr}}
+
+/* ===== STATS PAGE ===== */
+.stats-hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px}
+.stat-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:28px 20px;text-align:center;transition:.25s}
+.stat-card:hover{transform:translateY(-4px);border-color:var(--green)}
+.stat-card .stat-icon{font-size:2rem;margin-bottom:8px}
+.stat-card .stat-value{font-size:2rem;font-weight:800;color:#fff}
+.stat-card .stat-label{font-size:.85rem;color:#64748b;margin-top:4px}
+.stat-card .stat-sub{font-size:.75rem;color:#475569;margin-top:2px}
+.stat-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.stat-dot.online{background:var(--green);box-shadow:0 0 8px rgba(74,222,128,.5)}
+.stat-dot.offline{background:var(--red);box-shadow:0 0 8px rgba(239,68,68,.5)}
+.stat-dot.maintenance{background:var(--gold);box-shadow:0 0 8px rgba(245,158,11,.5)}
+.progress-bar{height:8px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;border-radius:100px;transition:width 1s ease}
+.progress-fill.green{background:linear-gradient(90deg,var(--green-dim),var(--green))}
+.progress-fill.gold{background:linear-gradient(90deg,#d97706,var(--gold))}
+.progress-fill.cyan{background:linear-gradient(90deg,#0891b2,var(--cyan))}
+.progress-fill.red{background:linear-gradient(90deg,#dc2626,var(--red))}
+.maintenance-bar{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.maintenance-bar .m-bar{flex:1;min-width:200px;height:8px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden}
+.maintenance-bar .m-bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--green),var(--gold));transition:width 1s ease;width:72%}
+.maintenance-bar .m-text{font-size:.9rem;color:#94a3b8}
+.world-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.world-item{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.world-item .w-name{color:#fff;font-weight:600;font-size:.9rem}
+.world-item .w-players{color:var(--green);font-size:.85rem}
+
+/* ===== LEADERBOARD PAGE ===== */
+.leaderboard-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.lb-btn{padding:8px 20px;border-radius:100px;border:1px solid var(--card-border);background:var(--card);color:#94a3b8;font-size:.85rem;font-weight:500;cursor:pointer;transition:.2s}
+.lb-btn.active,.lb-btn:hover{background:rgba(74,222,128,.1);border-color:var(--green);color:var(--green)}
+.lb-table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--card-border)}
+.lb-table{width:100%;border-collapse:collapse;min-width:500px}
+.lb-table th{background:rgba(255,255,255,.03);padding:14px 18px;text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:#64748b;font-weight:600}
+.lb-table td{padding:14px 18px;font-size:.95rem;border-top:1px solid rgba(255,255,255,.03)}
+.lb-table tr:hover td{background:rgba(255,255,255,.02)}
+.lb-rank{font-weight:700;color:var(--gold);width:40px}
+.lb-rank.gold{color:var(--gold)}
+.lb-rank.silver{color:#94a3b8}
+.lb-rank.bronze{color:#cd7f32}
+.lb-name{font-weight:600;color:#fff}
+.lb-level{color:var(--cyan)}
+.lb-kills{color:var(--green)}
+.lb-search-wrap{margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap}
+.lb-search-wrap input{flex:1;min-width:200px;padding:12px 18px;border-radius:100px;border:1px solid var(--card-border);background:var(--card);color:#e2e8f0;font-size:.9rem;outline:none;transition:.2s}
+.lb-search-wrap input:focus{border-color:var(--green)}
+
+/* ===== MINIGAMES GRID (home) ===== */
+.minigames-grid-home{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.game-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:28px 24px;transition:all .3s;position:relative;overflow:hidden;cursor:pointer}
+.game-card:hover{transform:translateY(-6px);border-color:var(--green);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.game-card .game-icon{font-size:2.5rem;margin-bottom:12px}
+.game-card h3{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:6px}
+.game-card p{font-size:.88rem;color:#64748b;line-height:1.5}
+.game-card .game-players{font-size:.8rem;color:var(--green);margin-top:12px;font-weight:500}
+.game-card .game-gradient{position:absolute;top:0;right:0;width:120px;height:120px;border-radius:0 0 0 100%;opacity:.06;pointer-events:none}
+
+/* ===== RANKS ===== */
+.ranks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.rank-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:32px 24px;text-align:center;transition:.3s;position:relative}
+.rank-card.featured{border-color:var(--gold);box-shadow:0 0 30px rgba(245,158,11,.1)}
+.rank-card.featured::before{content:'BEST SELLER';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0a0a0f;font-size:.65rem;font-weight:700;padding:4px 16px;border-radius:100px;letter-spacing:1px}
+.rank-card:hover{transform:translateY(-4px);border-color:var(--green)}
+.rank-card .rank-name{font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:4px}
+.rank-card .rank-price{font-size:2rem;font-weight:900;color:var(--green);margin:12px 0}
+.rank-card .rank-price span{font-size:1rem;color:#64748b;font-weight:400}
+.rank-card .rank-perks{list-style:none;text-align:left;margin:16px 0 24px}
+.rank-card .rank-perks li{padding:6px 0;font-size:.88rem;color:#94a3b8;display:flex;align-items:center;gap:8px}
+.rank-card .rank-perks li::before{content:'\2713';color:var(--green);font-weight:700}
+.rank-card .rank-btn{display:block;padding:12px;border-radius:100px;border:none;font-weight:600;font-size:.9rem;cursor:pointer;transition:.2s;width:100%}
+.rank-btn.buy{background:var(--green);color:#0a0a0f}
+.rank-btn.buy:hover{background:#6ee7a0}
+.rank-btn.premium{background:var(--gold);color:#0a0a0f}
+.rank-btn.premium:hover{background:#fbbf24}
+
+/* ===== API ===== */
+.api-section{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:32px;overflow-x:auto}
+.api-section h4{color:#fff;font-size:1.1rem;margin-bottom:12px}
+.api-endpoint{background:rgba(0,0,0,.3);padding:12px 16px;border-radius:8px;font-family:'Courier New',monospace;font-size:.88rem;margin-bottom:8px;color:var(--cyan)}
+.api-desc{font-size:.88rem;color:#64748b;margin-bottom:16px}
+code{background:rgba(255,255,255,.06);padding:2px 8px;border-radius:4px;font-size:.85rem;color:var(--gold)}
+pre{background:rgba(0,0,0,.4);padding:16px;border-radius:8px;overflow-x:auto;font-size:.82rem;line-height:1.5;color:#94a3b8;margin:12px 0}
+
+/* ===== FOOTER ===== */
+footer{border-top:1px solid var(--card-border);padding:40px clamp(16px,4vw,48px);text-align:center;color:#475569;font-size:.85rem}
+footer .socials{display:flex;justify-content:center;gap:16px;margin-bottom:16px}
+footer .socials a{color:#64748b;transition:.2s;font-size:1.25rem}
+footer .socials a:hover{color:var(--green)}
+
+/* ===== SCROLL ===== */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav .nav-links{display:none;position:fixed;top:var(--nav-h);left:0;width:100%;background:rgba(10,10,15,.98);flex-direction:column;padding:20px 24px;gap:12px;border-bottom:1px solid var(--card-border)}
+  nav .nav-links.open{display:flex}
+  nav .nav-links .dropdown-menu{position:static;background:transparent;border:none;padding-left:16px}
+  .mobile-toggle{display:flex}
+  .game-banner{padding:60px 24px;min-height:240px}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2rem}
+  .hero .server-logo{width:100px;height:100px}
+  .stats-hero-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="logo" onclick="navigate('home')"><span>GJ</span> SMP</div>
+  <button class="mobile-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a onclick="navigate('home')">Home</a></li>
+    <li><a onclick="navigate('stats')">Stats</a></li>
+    <li><a onclick="navigate('leaderboard')">Leaderboard</a></li>
+    <li class="dropdown">
+      <a>Minigames &#9662;</a>
+      <div class="dropdown-menu" id="minigameDropdown"></div>
+    </li>
+    <li><a onclick="navigate('ranks')">Ranks</a></li>
+    <li><a onclick="navigate('api')">API</a></li>
+  </ul>
+</nav>
+
+<!-- ===== PAGE: HOME ===== -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <img src="gjsmp%20poster.jpeg" alt="GJ SMP Logo" class="server-logo" loading="eager">
+    <h1><span>GJ</span> SMP</h1>
+    <p class="tagline">Survive. Compete. Conquer. A premium Minecraft experience with unique minigames, competitive leaderboards, and an active community.</p>
+    <div class="server-ip" onclick="navigator.clipboard?.writeText('play.gjsmp.net')">play.gjsmp.net <span class="copy-badge">COPY</span></div>
+    <div class="cta-btns">
+      <button class="btn btn-primary" onclick="navigate('stats')">&#9654; Server Status</button>
+      <button class="btn btn-secondary" onclick="navigate('ranks')">&#9733; Get Rank</button>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <p class="section-label">&#127918; Game Modes</p>
+      <h2 class="section-title">Minigames</h2>
+      <p class="section-desc">From classic PvP to unique twists &mdash; there&rsquo;s something for every player.</p>
+      <div class="minigames-grid-home" id="homeMinigamesGrid"></div>
+    </div>
+  </section>
+
+  <section id="homeRanks">
+    <div class="container">
+      <p class="section-label">&#9733; Store</p>
+      <h2 class="section-title">Ranks &amp; Perks</h2>
+      <p class="section-desc">Support the server and unlock exclusive abilities, cosmetics, and commands.</p>
+      <div class="ranks-grid" id="homeRanksGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PAGE: STATS ===== -->
+<div id="page-stats" class="page">
+  <div class="page-header">
+    <div class="page-icon">&#128200;</div>
+    <h1>Server Statistics</h1>
+    <p>Real-time metrics and historical data for GJ SMP. Data refreshes every 30 seconds.</p>
+  </div>
+  <section>
+    <div class="container">
+      <div class="stats-hero-grid" id="statsHeroGrid"></div>
+      <div class="maintenance-bar fade-up" style="margin-bottom:32px">
+        <span>&#128679;</span>
+        <span class="m-text">Next maintenance: <strong>July 22, 02:00 UTC</strong> &mdash; estimated duration 45min</span>
+        <div class="m-bar"><div class="m-bar-fill" style="width:72%"></div></div>
+      </div>
+
+      <div class="content-grid single" style="margin-top:32px">
+        <div class="content-card">
+          <h3>&#127758; Worlds</h3>
+          <div class="world-stats" id="worldStats"></div>
+        </div>
+      </div>
+
+      <div class="content-grid" style="margin-top:24px">
+        <div class="content-card">
+          <h3>&#9889; Performance (30d avg)</h3>
+          <div class="world-stats" id="perfStats"></div>
+        </div>
+        <div class="content-card">
+          <h3>&#128200; Quick Facts</h3>
+          <ul>
+            <li>Server version: <strong>Paper 1.21.4</strong></li>
+            <li>First launched: <strong>March 2024</strong></li>
+            <li>Total unique players: <strong>12,847</strong></li>
+            <li>Total playtime: <strong>2.1M hours</strong></li>
+            <li>Active staff: <strong>8</strong></li>
+            <li>Discord members: <strong>3,421</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PAGE: LEADERBOARD ===== -->
+<div id="page-leaderboard" class="page">
+  <div class="page-header">
+    <div class="page-icon">&#127942;</div>
+    <h1>Leaderboard</h1>
+    <p>Top players across all game modes. Filter by mode or search for a player.</p>
+  </div>
+  <section>
+    <div class="container">
+      <div class="lb-search-wrap">
+        <input type="text" id="lbSearch" placeholder="Search player name..." oninput="renderLbPage()">
+        <button class="btn btn-secondary" onclick="document.getElementById('lbSearch').value='';renderLbPage()" style="padding:12px 24px">&#8634; Reset</button>
+      </div>
+      <div class="leaderboard-controls" id="lbPageControls"></div>
+      <div class="lb-table-wrap fade-up">
+        <table class="lb-table">
+          <thead><tr><th>#</th><th>Player</th><th>Level</th><th>Kills</th><th>Wins</th><th>K/D</th><th>Playtime</th></tr></thead>
+          <tbody id="lbPageBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PAGE: MINIGAME (dynamic) ===== -->
+<div id="page-minigame" class="page">
+  <section id="mgSection" style="padding-top:40px">
+    <div class="container" id="mgContainer"></div>
+  </section>
+</div>
+
+<!-- ===== PAGE: RANKS ===== -->
+<div id="page-ranks" class="page">
+  <div class="page-header">
+    <div class="page-icon">&#9733;</div>
+    <h1>Ranks &amp; Store</h1>
+    <p>Unlock exclusive perks and support the server.</p>
+  </div>
+  <section>
+    <div class="container">
+      <div class="ranks-grid" id="ranksPageGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PAGE: API ===== -->
+<div id="page-api" class="page">
+  <div class="page-header">
+    <div class="page-icon">&#9881;</div>
+    <h1>API &amp; Plugin Hooks</h1>
+    <p>Integrate GJ SMP stats into your own tools and plugins.</p>
+  </div>
+  <section>
+    <div class="container">
+      <div class="api-section fade-up">
+        <h4>REST Endpoints</h4>
+        <div class="api-endpoint">GET /api/v1/status</div>
+        <div class="api-desc">Server status: online players, TPS, memory, uptime, maintenance window.</div>
+        <div class="api-endpoint">GET /api/v1/leaderboard?mode=overall</div>
+        <div class="api-desc">Top 100 players. Mode: <code>overall</code>, <code>skywars</code>, <code>bedwars</code>, <code>lifesteal</code>, <code>survival</code>.</div>
+        <div class="api-endpoint">GET /api/v1/player/&lt;uuid&gt;</div>
+        <div class="api-desc">Individual player stats across all game modes.</div>
+        <div class="api-endpoint">GET /api/v1/minigames</div>
+        <div class="api-desc">List all active minigames with current player counts.</div>
+        <div class="api-endpoint">GET /api/v1/maintenance</div>
+        <div class="api-desc">Scheduled maintenance windows and current status.</div>
+
+        <h4 style="margin-top:24px">Fetch live data</h4>
+<pre>const API = 'https://api.gjsmp.net/v1';
+
+async function getStatus() {
+  const res = await fetch(`${API}/status`);
+  const data = await res.json();
+  console.log('Online players:', data.onlinePlayers);
+}</pre>
+
+        <h4 style="margin-top:24px">Plugin Webhooks (Paper / Velocity)</h4>
+<pre>POST /api/v1/webhook/server/start
+POST /api/v1/webhook/server/stop
+POST /api/v1/webhook/player/join
+POST /api/v1/webhook/player/leave
+POST /api/v1/webhook/leaderboard/update</pre>
+        <p style="color:#475569;font-size:.85rem;margin-top:16px">&#128274; All API requests require <code>Authorization: Bearer &lt;token&gt;</code>. Contact an admin for a token.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="socials">
+    <a href="#" aria-label="Discord">&#9670;</a>
+    <a href="#" aria-label="YouTube">&#9654;</a>
+    <a href="#" aria-label="Twitter / X">&#120143;</a>
+    <a href="#" aria-label="TikTok">&#9835;</a>
+  </div>
+  <p>&copy; 2026 GJ SMP. Not affiliated with Mojang AB. Minecraft is a trademark of Mojang AB.</p>
+</footer>
+
+<script>
+// ===== DATA =====
+const GAMES = [
+  {id:'skywars',icon:'\u2694\uFE0F',name:'SkyWars',desc:'Battle in floating arenas. Loot chests, bridge to other islands, and be the last player standing. Fast-paced 12-player matches.',players:18,color:'#4ade80',
+   about:'SkyWars drops 12 players onto individual islands floating in the void. Each island has chests with weapons, blocks, and gear. Loot fast, bridge to neighboring islands, and eliminate everyone to be the last one standing. Matches last 3-8 minutes.',
+   howToPlay:['Spawn on your island and loot nearby chests for weapons and blocks.','Bridge or pearl to adjacent islands to find better loot.','Eliminate other players using swords, bows, and projectiles.','Use the shrinking border to force players into combat.','Be the last player alive to win the game.'],
+   tips:['Rush mid early for the best loot before others get there.','Always keep blocks to bridge away from danger.','Enchant your sword as soon as possible.','Use snowballs/eggs to knock players off bridges.','Listen for chest opening sounds to track nearby enemies.'],
+   stats:{gamesPlayed:'142,389',avgTime:'4m 32s',winRate:'4.8%',topKiller:'xShatterZz — 1,876 kills'}},
+  {id:'bedwars',icon:'\uD83D\uDEE1\uFE0F',name:'BedWars',desc:'Protect your bed while destroying others. Gather resources, upgrade your gear, and eliminate enemy teams. 4v4v4v4.',players:24,color:'#f59e0b',
+   about:'BedWars is a team-based strategy game where each team has a bed. As long as your bed exists, you respawn after death. Lose your bed and you\'re out permanently. Gather iron, gold, and diamonds from generators to buy gear and destroy enemy beds.',
+   howToPlay:['Protect your bed with blocks — it\'s your respawn point.','Collect iron, gold, and diamonds from resource generators.','Buy swords, armor, tools, and blocks from the shopkeeper.','Bridge to enemy islands and break their bed.','Eliminate all players on teams without beds to win.'],
+   tips:['Always place layers of protection around your bed, not just one block.','Assign roles: one defender, one rusher, two gatherers.','Buy a pickaxe early to break through enemy defenses faster.','Use fireballs to destroy bridges and slow down rushers.','Diamond upgrades at the forge benefit the whole team.'],
+   stats:{gamesPlayed:'98,231',avgTime:'12m 15s',winRate:'22%',topKiller:'BedBuster_YT — 2,102 kills'}},
+  {id:'tntrun',icon:'\uD83D\uDCA3',name:'TNTRun',desc:'Run on TNT blocks that disappear beneath you. Force opponents to fall into the void. Last player standing wins.',players:8,color:'#ef4444',
+   about:'TNTRun is a fast-paced parkour/PvP hybrid. Players run across layers of TNT blocks that quickly disappear after being stepped on. The goal is to survive by staying on the remaining blocks while other players fall through. As the match progresses, layers collapse and the action intensifies.',
+   howToPlay:['Run across TNT blocks — they disappear seconds after you step on them.','Force other players into gaps you create.','Drop to lower layers when your current layer is gone.','Use sprinting to cover more ground quickly.','Be the last player standing to win.'],
+   tips:['Run in unpredictable patterns to avoid being followed.','Create gaps near other players, not where you plan to run.','Save sprint for when you need to escape a collapsing area.','Watch the mini-map to track where other players are.','Stay near the center — edges collapse faster.'],
+   stats:{gamesPlayed:'65,432',avgTime:'2m 18s',winRate:'12.5%',topKiller:'VoidWalker99 — 984 falls caused'}},
+  {id:'tnttag',icon:'\uD83D\uDCA5',name:'TNTTag',desc:'You\'ve been tagged with a lit TNT! Pass it to another player before it explodes. Fast reflex game for 8 players.',players:6,color:'#f97316',
+   about:'TNTTag is a deadly game of hot potato. One player starts with a lit TNT above their head. Run close to another player to pass the TNT before it explodes. If the TNT explodes while you carry it, you\'re out. The last player never tagged wins the round.',
+   howToPlay:['When you have the TNT, run toward other players to pass it.','Avoid players who are trying to tag you with the TNT.','Use blocks and terrain to break line of sight.','Time your movements — the TNT fuse gets shorter each pass.','Survive longer than everyone else to win.'],
+   tips:['Don\'t run directly at someone — they\'ll dodge. Corner them instead.','Use walls and obstacles to trap other players in tight spaces.','When the fuse is short, make risky plays — you have nothing to lose.','Watch the fuse timer above your head (shown in seconds).','Stay calm — panicking makes you predictable.'],
+   stats:{gamesPlayed:'42,109',avgTime:'1m 45s',winRate:'16.7%',topPlayer:'FuseMaster_99 — 1,247 survives'}},
+  {id:'hideandseek',icon:'\uD83D\uDC40',name:'Hide & Seek',desc:'Hiders disguise as blocks and blend into the map. Seekers must find and tag everyone before time runs out.',players:12,color:'#22d3ee',
+   about:'One team hides, one team seeks. Hiders spawn as blocks that blend into the environment — they look like furniture, terrain, or decorations. Seekers have a limited time to find and tag all hiders. Hiders can move when seekers aren\'t looking but must stay still when spotted.',
+   howToPlay:['HIDERS: Right-click on a block to copy its appearance and blend in.','HIDERS: Move carefully when seekers aren\'t looking your way.','SEEKERS: Tag hiders by hitting them with your melee weapon.','SEEKERS: Use your compass to get a general direction of nearby hiders.','HIDERS win if any survive until time runs out. Seekers win if all are found.'],
+   tips:['HIDERS: Choose common blocks that fit the environment — don\'t be bright wool in a stone room.','HIDERS: Stay still when seekers are near — movement gives you away.','SEEKERS: Check block clusters that look unnatural or repetitive.','SEEKERS: Corner rooms methodically — don\'t skip any spot.','HIDERS: Change your disguise every round to keep seekers guessing.'],
+   stats:{gamesPlayed:'54,876',avgTime:'5m 30s',hideWinRate:'38%',bestHider:'GhostBlock_ — 892 rounds hidden'}},
+  {id:'murdermystery',icon:'\uD83D\uDD2D',name:'Murder Mystery',desc:'One player is the murderer, one is the detective, the rest are innocents. Find the killer or eliminate everyone.',players:12,color:'#a855f7',
+   about:'A social deduction game set in a themed map. One player is secretly the Murderer (with a sword), one is the Detective (with a bow), and everyone else is an Innocent. The Murderer eliminates innocents without being caught. The Detective must identify and kill the Murderer. Innocents collect gold to buy a sword and defend themselves.',
+   howToPlay:['INNOCENTS: Gather gold ingots scattered around the map.','INNOCENTS: Buy a sword from the secret shop with 10 gold to defend yourself.','DETECTIVE: You have a bow — use it to kill the Murderer.','MURDERER: Eliminate everyone without being seen or caught.','Survivors win when the Murderer is killed. Murderer wins if all innocents die.'],
+   tips:['INNOCENTS: Stick together — the Murderer is less likely to attack groups.','INNOCENTS: Don\'t reveal your sword until you see the Murderer strike.','DETECTIVE: Don\'t shoot randomly — you can kill innocents too.','MURDERER: Blend in by collecting gold like an innocent before striking.','MURDERER: Strike when others are distracted by an event or map feature.'],
+   stats:{gamesPlayed:'76,543',avgTime:'4m 10s',murderWinRate:'42%',topDetective:'Sherlock_YT — 1,456 murderer kills'}},
+  {id:'colorblocks',icon:'\uD83C\uDFA8',name:'Color Blocks',desc:'Stand on the correct color when the floor drops. Quick thinking and faster movement keep you alive.',players:10,color:'#ec4899',
+   about:'A fast-reaction parkour game where the floor is made of colored blocks. Each round, a color is called out and all blocks of other colors disappear. Players must jump to the correct color before the floor drops beneath them. The last player standing wins. Later rounds get faster.',
+   howToPlay:['A color is announced at the start of each round.','Stand on a block of the matching color before time runs out.','All wrong-colored blocks disappear, dropping anyone standing on them.','Surviving players advance to the next round.','Last player standing wins the game.'],
+   tips:['Stay in the center of the platform — edges give you fewer options.','Watch for patterns in the color sequences.','Don\'t follow other players — they might be wrong.','Memorize the block layout so you know where safe spots are.','Move early — don\'t wait until the last second to find your block.'],
+   stats:{gamesPlayed:'38,210',avgTime:'3m 22s',winRate:'10%',topPlayer:'RainbowDash — 876 wins'}},
+  {id:'survival',icon:'\u26F0\uFE0F',name:'Survival',desc:'Classic survival experience. Build, mine, farm, and explore in a vast world with land claims and player shops.',players:32,color:'#84cc16',
+   about:'A classic survival multiplayer experience with quality-of-life improvements. Claim land to protect your builds, trade with other players at the server shop, form towns, and explore a massive 20k x 20k world. Economy, McMMO skills, and player warps make this a rich, long-term experience.',
+   howToPlay:['Use a golden shovel to claim land (sneak + right-click corners).','Build a base, mine resources, and farm food to survive.','Earn money by selling items at the server shop.','Join or create a town with other players.','Explore the world, fight mobs, and level up your McMMO skills.'],
+   tips:['Claim your base early — unclaimed land can be griefed.','Join the server Discord for trading and community events.','Invest in a good set of tools with enchantments first.','Build a mob farm early for XP and rare drops.','Use /warp to discover player-built shops and attractions.'],
+   stats:{gamesPlayed:'N/A (always active)',avgTime:'N/A',activeBases:'2,847',topPlayer:'BuilderMan_22 — level 50'}},
+  {id:'lifesteal',icon:'\u2764\uFE0F',name:'Lifesteal',desc:'Hit enemies to steal their health. Lose all your hearts and you\'re out. The last player with hearts wins. Hardcore PvP.',players:16,color:'#dc2626',
+   about:'A brutal PvP mode where health is the ultimate resource. Every hit on an enemy steals hearts from them and gives them to you. Lose all your hearts and you\'re permanently eliminated. The last player with any hearts remaining wins. Kill streaks grant bonus hearts and abilities.',
+   howToPlay:['Every hit on a player steals 1 heart from them and gives it to you.','If you reach 0 hearts, you are eliminated from the game.','Kill streaks grant bonus max hearts and special abilities.','Health does not regenerate naturally — you must steal it.','Last player with hearts remaining wins the game.'],
+   tips:['Don\'t engage in prolonged fights — third-parties will clean up.','Use the environment to escape and heal when low on hearts.','Target high-heart players early before they become too strong.','Team up temporarily to eliminate the strongest player, then turn on each other.','Invest in diamond armor — protection is more important than a sharp sword.'],
+   stats:{gamesPlayed:'51,234',avgTime:'8m 45s',winRate:'6.25%',topPlayer:'VampireSlayer — 3,214 kills'}}
+];
+
+const LB_DATA = {
+  overall:[
+    {name:'xShatterZz',level:42,kills:2847,wins:532,kd:5.34,time:'1,247h'},
+    {name:'NightHawk_YT',level:38,kills:2612,wins:489,kd:5.12,time:'1,102h'},
+    {name:'BlockBuster99',level:35,kills:2398,wins:445,kd:4.87,time:'987h'},
+    {name:'PixelWarden',level:33,kills:2187,wins:401,kd:4.65,time:'876h'},
+    {name:'LunaCraft_GG',level:31,kills:2012,wins:378,kd:4.42,time:'798h'},
+    {name:'MinerPro_22',level:29,kills:1856,wins:345,kd:4.18,time:'712h'},
+    {name:'CreeperKing',level:27,kills:1702,wins:312,kd:3.95,time:'654h'},
+    {name:'EnderDragon64',level:25,kills:1548,wins:289,kd:3.72,time:'598h'},
+    {name:'NetherWart_',level:23,kills:1394,wins:256,kd:3.48,time:'534h'},
+    {name:'RedstoneRanger',level:21,kills:1240,wins:223,kd:3.25,time:'478h'},
+    {name:'SteveMain_',level:20,kills:1186,wins:201,kd:3.12,time:'445h'},
+    {name:'AlexBuilds',level:19,kills:1132,wins:189,kd:2.98,time:'412h'},
+    {name:'DiamondMiner_',level:18,kills:1078,wins:176,kd:2.85,time:'389h'},
+    {name:'LavaRunner',level:17,kills:1024,wins:163,kd:2.72,time:'367h'},
+    {name:'PvPMaster_X',level:16,kills:970,wins:150,kd:2.58,time:'345h'},
+    {name:'CraftyFox_99',level:15,kills:916,wins:138,kd:2.45,time:'324h'},
+    {name:'OreGolem',level:14,kills:862,wins:126,kd:2.32,time:'302h'},
+    {name:'SkyKnight_',level:13,kills:808,wins:114,kd:2.18,time:'281h'},
+    {name:'IronWill',level:12,kills:754,wins:102,kd:2.05,time:'260h'},
+    {name:'GoldRush_YT',level:11,kills:700,wins:90,kd:1.92,time:'240h'}
+  ],
+  skywars:[
+    {name:'SkyLord_PVP',level:37,kills:1876,wins:312,kd:6.01,time:'654h'},
+    {name:'VoidWalker99',level:34,kills:1654,wins:278,kd:5.82,time:'589h'},
+    {name:'IslandKing',level:31,kills:1489,wins:245,kd:5.43,time:'512h'},
+    {name:'PearlMaster',level:28,kills:1321,wins:212,kd:5.12,time:'445h'},
+    {name:'CloudSurfer',level:25,kills:1156,wins:189,kd:4.87,time:'378h'},
+    {name:'BridgeGod_99',level:22,kills:998,wins:167,kd:4.56,time:'312h'},
+    {name:'MlgWater_',level:20,kills:876,wins:145,kd:4.32,time:'267h'},
+    {name:'LootGoblin',level:18,kills:754,wins:123,kd:4.08,time:'234h'},
+    {name:'EggTossPro',level:16,kills:632,wins:101,kd:3.85,time:'198h'},
+    {name:'VoidWalker22',level:14,kills:510,wins:89,kd:3.62,time:'165h'}
+  ],
+  bedwars:[
+    {name:'BedBuster_YT',level:40,kills:2102,wins:398,kd:5.28,time:'876h'},
+    {name:'TeamPlayer_X',level:36,kills:1876,wins:354,kd:5.01,time:'765h'},
+    {name:'WoolWarrior',level:33,kills:1645,wins:312,kd:4.76,time:'654h'},
+    {name:'ForgeMain',level:30,kills:1421,wins:278,kd:4.52,time:'543h'},
+    {name:'Defender_22',level:27,kills:1198,wins:245,kd:4.28,time:'432h'},
+    {name:'RushGod_99',level:24,kills:987,wins:212,kd:4.05,time:'345h'},
+    {name:'DiamondArmor',level:21,kills:812,wins:178,kd:3.82,time:'278h'},
+    {name:'Claymore_',level:18,kills:654,wins:145,kd:3.58,time:'212h'},
+    {name:'ShopMaster',level:15,kills:498,wins:112,kd:3.35,time:'156h'},
+    {name:'Fireballer',level:12,kills:345,wins:89,kd:3.12,time:'112h'}
+  ],
+  lifesteal:[
+    {name:'VampireSlayer',level:45,kills:3214,wins:512,kd:6.28,time:'1,102h'},
+    {name:'HeartStealer_',level:41,kills:2897,wins:478,kd:6.01,time:'987h'},
+    {name:'BloodKnight',level:38,kills:2563,wins:445,kd:5.74,time:'876h'},
+    {name:'SoulReaper',level:35,kills:2234,wins:412,kd:5.48,time:'765h'},
+    {name:'LifeDrain_',level:32,kills:1898,wins:378,kd:5.22,time:'654h'},
+    {name:'HeistGod',level:29,kills:1567,wins:345,kd:4.98,time:'543h'},
+    {name:'DarkAura',level:26,kills:1245,wins:312,kd:4.75,time:'432h'},
+    {name:'LifestealPro',level:23,kills:987,wins:278,kd:4.52,time:'345h'},
+    {name:'HealthSteal_',level:20,kills:765,wins:245,kd:4.28,time:'267h'},
+    {name:'SiphonMaster',level:17,kills:543,wins:212,kd:4.05,time:'198h'}
+  ],
+  survival:[
+    {name:'BuilderMan_22',level:50,kills:412,wins:0,kd:2.18,time:'2,847h'},
+    {name:'FarmKing_99',level:47,kills:387,wins:0,kd:2.05,time:'2,654h'},
+    {name:'MinerPro_22',level:44,kills:356,wins:0,kd:1.92,time:'2,412h'},
+    {name:'RedstoneWiz',level:41,kills:325,wins:0,kd:1.78,time:'2,187h'},
+    {name:'TreePuncher',level:38,kills:298,wins:0,kd:1.65,time:'1,987h'},
+    {name:'CaveExplorer',level:35,kills:267,wins:0,kd:1.52,time:'1,765h'},
+    {name:'Hoarder_22',level:32,kills:236,wins:0,kd:1.38,time:'1,543h'},
+    {name:'Explorer_YT',level:29,kills:205,wins:0,kd:1.25,time:'1,324h'},
+    {name:'VillagerMain',level:26,kills:178,wins:0,kd:1.12,time:'1,112h'},
+    {name:'EnchantGod',level:23,kills:145,wins:0,kd:0.98,time:'987h'}
+  ]
+};
+
+const RANKS = [
+  {name:'VIP',price:9.99,perks:['Join full server','Colored chat','/fly in lobbies','2x coin multiplier'],featured:false},
+  {name:'VIP+',price:14.99,perks:['All VIP perks','Animated tags','/nick command','3x coin multiplier','Pet slot'],featured:true},
+  {name:'MVP',price:24.99,perks:['All VIP+ perks','Particle effects','Cosmetic gadgets','4x coin multiplier','2 pet slots','Weekly crate'],featured:false},
+  {name:'MVP+',price:39.99,perks:['All MVP perks','Custom join message','All gadgets unlocked','5x coin multiplier','4 pet slots','Daily crate','Discord role'],featured:false}
+];
+
+// ===== NAV DROPDOWN =====
+(function(){
+  const dd = document.getElementById('minigameDropdown');
+  GAMES.forEach(g=>{
+    const a = document.createElement('a');
+    a.textContent = g.icon + ' ' + g.name;
+    a.onclick = (e)=>{e.stopPropagation();navigate(g.id)};
+    dd.appendChild(a);
+  });
+})();
+
+// ===== ROUTER =====
+function navigate(page){
+  const target = document.getElementById('page-'+page);
+  if(!target) return navigate('home');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelector('.nav-links')?.classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // render dynamic content
+  if(page==='home'){renderHomeMinigames();renderRanks('homeRanksGrid')}
+  else if(page==='stats')renderStatsPage();
+  else if(page==='leaderboard')renderLbPage();
+  else if(page==='ranks')renderRanks('ranksPageGrid');
+  else if(GAMES.find(g=>g.id===page))renderMinigamePage(page);
+  history.replaceState(null,'','#'+page);
+}
+
+// ===== HOME MINIGAMES =====
+function renderHomeMinigames(){
+  const grid = document.getElementById('homeMinigamesGrid');
+  if(grid.children.length) return;
+  GAMES.forEach(g=>{
+    const div = document.createElement('div');
+    div.className = 'game-card fade-up';
+    div.onclick = ()=>navigate(g.id);
+    div.innerHTML = `<div class="game-icon">${g.icon}</div>
+      <h3>${g.name}</h3><p>${g.desc}</p>
+      <div class="game-players">&#9917; ${g.players} playing now</div>
+      <div class="game-gradient" style="background:radial-gradient(circle,${g.color}20,transparent)"></div>`;
+    grid.appendChild(div);
+  });
+  setTimeout(()=>{document.querySelectorAll('#homeMinigamesGrid .fade-up').forEach(el=>el.classList.add('visible'))},100);
+}
+
+// ===== RANKS =====
+function renderRanks(containerId){
+  const grid = document.getElementById(containerId);
+  if(grid.children.length) return;
+  RANKS.forEach(r=>{
+    const div = document.createElement('div');
+    div.className = `rank-card fade-up${r.featured?' featured':''}`;
+    div.innerHTML = `<div class="rank-name">${r.name}</div>
+      <div class="rank-price">$${r.price} <span>one-time</span></div>
+      <ul class="rank-perks">${r.perks.map(p=>`<li>${p}</li>`).join('')}</ul>
+      <button class="rank-btn ${r.featured?'premium':'buy'}">${r.featured?'&#9733; Get Premium':'Purchase'}</button>`;
+    grid.appendChild(div);
+  });
+}
+
+// ===== STATS PAGE =====
+function renderStatsPage(){
+  if(document.getElementById('statsHeroGrid').children.length) return;
+  const stats = [
+    {icon:'\u26BD',label:'Online Players',value:'24',sub:'peak 89 today',cls:'online'},
+    {icon:'\u23F1',label:'Uptime (30d)',value:'99.2%',sub:'12d 7h 41m since restart'},
+    {icon:'\u26A1',label:'TPS',value:'19.8',sub:'ticks per second'},
+    {icon:'\uD83D\uDCC8',label:'Memory',value:'42%',sub:'3.4 / 8.0 GB'},
+    {icon:'\uD83D\uDD0C',label:'Entities',value:'2,847',sub:'across all worlds'},
+    {icon:'\uD83D\uDCA1',label:'CPU Load',value:'23%',sub:'4 vCPU allocated'}
+  ];
+  const grid = document.getElementById('statsHeroGrid');
+  stats.forEach(s=>{
+    const div = document.createElement('div');
+    div.className = 'stat-card fade-up';
+    div.innerHTML = `<div class="stat-icon">${s.icon}</div>
+      <div class="stat-value">${s.cls?'<span class="stat-dot '+s.cls+'"></span>':''}${s.value}</div>
+      <div class="stat-label">${s.label}</div>
+      <div class="stat-sub">${s.sub}</div>`;
+    grid.appendChild(div);
+  });
+
+  const worlds = [
+    {name:'Survival World',players:18,color:'green'},
+    {name:'SkyWars Arena',players:18,color:'green'},
+    {name:'BedWars Lobby',players:24,color:'green'},
+    {name:'Lifesteal Realm',players:16,color:'green'},
+    {name:'Minigames Hub',players:42,color:'green'},
+    {name:'Creative World',players:6,color:'green'}
+  ];
+  const ws = document.getElementById('worldStats');
+  worlds.forEach(w=>{
+    ws.innerHTML += `<div class="world-item"><span class="w-name">${w.name}</span><span class="w-players"><span class="stat-dot ${w.color}"></span>${w.players}</span></div>`;
+  });
+
+  document.getElementById('perfStats').innerHTML = `
+    <div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;font-size:.85rem"><span>TPS</span><span style="color:var(--green)">19.8</span></div><div class="progress-bar"><div class="progress-fill green" style="width:99%"></div></div></div>
+    <div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;font-size:.85rem"><span>Memory</span><span style="color:var(--gold)">42%</span></div><div class="progress-bar"><div class="progress-fill gold" style="width:42%"></div></div></div>
+    <div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;font-size:.85rem"><span>CPU</span><span style="color:var(--cyan)">23%</span></div><div class="progress-bar"><div class="progress-fill cyan" style="width:23%"></div></div></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:.85rem"><span>Disk I/O</span><span style="color:var(--green)">12%</span></div><div class="progress-bar"><div class="progress-fill green" style="width:12%"></div></div></div>`;
+}
+
+// ===== LEADERBOARD PAGE =====
+let lbMode = 'overall';
+function renderLbPage(){
+  const controls = document.getElementById('lbPageControls');
+  controls.innerHTML = '';
+  const modes = ['overall','skywars','bedwars','lifesteal','survival'];
+  modes.forEach(m=>{
+    const btn = document.createElement('button');
+    btn.className = 'lb-btn'+(m===lbMode?' active':'');
+    btn.textContent = m.charAt(0).toUpperCase()+m.slice(1);
+    btn.onclick = ()=>{lbMode=m;renderLbPage()};
+    controls.appendChild(btn);
+  });
+
+  const data = LB_DATA[lbMode]||LB_DATA.overall;
+  const search = (document.getElementById('lbSearch').value||'').toLowerCase();
+  const filtered = search ? data.filter(p=>p.name.toLowerCase().includes(search)) : data;
+  const tbody = document.getElementById('lbPageBody');
+  tbody.innerHTML = filtered.map((p,i)=>{
+    const rc = i===0?'gold':i===1?'silver':i===2?'bronze':'';
+    return `<tr><td class="lb-rank ${rc}">${i+1}</td>
+      <td class="lb-name">${p.name}</td>
+      <td class="lb-level">${p.level}</td>
+      <td class="lb-kills">${p.kills.toLocaleString()}</td>
+      <td>${p.wins.toLocaleString()}</td>
+      <td>${p.kd.toFixed(2)}</td>
+      <td>${p.time}</td></tr>`;
+  }).join('');
+}
+
+// ===== MINIGAME PAGE =====
+function renderMinigamePage(id){
+  const g = GAMES.find(x=>x.id===id);
+  if(!g) return navigate('home');
+  const c = document.getElementById('mgContainer');
+  c.innerHTML = `
+    <div class="game-banner fade-up">
+      <div class="game-bg" style="background:linear-gradient(135deg,${g.color}25,${g.color}05,${g.color}15)"></div>
+      <div class="game-shape" style="background:${g.color};width:300px;height:300px;top:-80px;right:-60px"></div>
+      <div class="game-shape" style="background:${g.color};width:200px;height:200px;bottom:-40px;left:-40px"></div>
+      <div class="game-banner-icon">${g.icon}</div>
+      <h2>${g.name}</h2>
+      <p>${g.desc}</p>
+      <div class="game-badge">
+        <span>&#9917; ${g.players} playing now</span>
+        <span>&#128200; ${g.stats.gamesPlayed} games played</span>
+      </div>
+    </div>
+
+    <div class="content-card fade-up" style="margin-bottom:24px">
+      <h3>&#128214; About ${g.name}</h3>
+      <p>${g.about}</p>
+    </div>
+
+    <div class="content-grid fade-up">
+      <div class="content-card">
+        <h3>&#9654; How to Play</h3>
+        <ol style="list-style:none;padding:0">${g.howToPlay.map(s=>`<li style="padding:6px 0 6px 24px;position:relative;color:#94a3b8;font-size:.92rem"><span style="position:absolute;left:0;color:var(--green);font-weight:700">${g.howToPlay.indexOf(s)+1}.</span>${s}</li>`).join('')}</ol>
+      </div>
+      <div class="content-card">
+        <h3>&#128161; Tips &amp; Tricks</h3>
+        <ul class="tip-list">${g.tips.map(s=>`<li>${s}</li>`).join('')}</ul>
+      </div>
+    </div>
+
+    <div class="content-grid fade-up">
+      <div class="content-card">
+        <h3>&#128202; Game Stats</h3>
+        <div class="world-stats" id="mgStatsWrap"></div>
+      </div>
+      <div class="content-card">
+        <h3>&#127942; Top Player</h3>
+        <p style="font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:4px">${g.stats.topKiller}</p>
+        <p style="color:#64748b;font-size:.88rem">The deadliest player in ${g.name}</p>
+        <div style="margin-top:12px">
+          <button class="btn btn-secondary" onclick="navigate('leaderboard')" style="padding:10px 24px;font-size:.85rem">&#127942; View Full Leaderboard</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:32px" class="fade-up">
+      <button class="btn btn-primary" onclick="navigate('home')">&#8592; Back to Games</button>
+      <button class="btn btn-secondary" onclick="navigate('leaderboard')" style="margin-left:12px">&#127942; Leaderboard</button>
+    </div>
+  `;
+
+  // stats
+  const sw = document.getElementById('mgStatsWrap');
+  const mgs = g.stats;
+  const items = [
+    ['Games Played',mgs.gamesPlayed],
+    ['Avg Match Time',mgs.avgTime],
+  ];
+  if(mgs.winRate) items.push(['Win Rate',mgs.winRate]);
+  if(mgs.hideWinRate) items.push(['Hider Win Rate',mgs.hideWinRate]);
+  if(mgs.murderWinRate) items.push(['Murderer Win Rate',mgs.murderWinRate]);
+  if(mgs.activeBases) items.push(['Active Bases',mgs.activeBases]);
+  items.forEach(([k,v])=>{
+    sw.innerHTML += `<div class="world-item"><span class="w-name">${k}</span><span style="color:var(--gold);font-weight:600;font-size:.95rem">${v}</span></div>`;
+  });
+
+  document.querySelectorAll('#mgContainer .fade-up').forEach(el=>{
+    setTimeout(()=>el.classList.add('visible'),50);
+  });
+}
+
+// ===== HASH ROUTE ON LOAD =====
+(function(){
+  const hash = location.hash.replace('#','');
+  if(hash && document.getElementById('page-'+hash)) navigate(hash);
+  else navigate('home');
+})();
+
+// ===== SCROLL REVEAL =====
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:.08});
+setInterval(()=>{document.querySelectorAll('.fade-up:not(.visible)').forEach(el=>obs.observe(el))},500);
+
+// ===== LIVE DEMO =====
+setInterval(()=>{
+  const el = document.getElementById('onlineCount');
+  if(el){const b=24,j=Math.floor(Math.random()*7)-3;el.textContent=Math.max(0,b+j)}
+},15000);
+</script>
+</body>
+</html>

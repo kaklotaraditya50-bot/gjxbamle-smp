@@ -1,0 +1,40 @@
+<%- include('../partials/head') %>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero__inner">
+      <p class="eyebrow">Admin access</p>
+      <h1 class="page-title">GJ SMP <em>Admin panel</em></h1>
+      <p class="page-lede">Sign in to manage server announcements, events and important notices shown on the public site.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="login-card glass reveal">
+      <% if (locals.error) { %>
+      <div class="auth-error glass--soft reveal" style="--reveal-delay:60ms">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 8 1 1l3 3"/></svg>
+        <p><%= error %></p>
+      </div>
+      <% } %>
+      <form action="/admin/login" method="post" class="auth-form">
+        <input type="hidden" name="return" value="<%= returnUrl %>">
+        <div class="form-field reveal" style="--reveal-delay:100ms">
+          <label>Username</label>
+          <input type="text" name="username" value="admin" required autocomplete="username">
+        </div>
+        <div class="form-field reveal" style="--reveal-delay:140ms">
+          <label>Password</label>
+          <input type="password" name="password" value="admin123" required autocomplete="current-password">
+          <p class="field-hint">Default: <code>admin</code> / <code>admin123</code>. Change <code>ADMIN_PASSWORD</code> in production.</p>
+        </div>
+        <button class="btn btn--primary btn--lg reveal" style="--reveal-delay:180ms" type="submit">Sign in to admin</button>
+      </form>
+      <p class="auth-footer reveal" style="--reveal-delay:220ms"><a href="/">← Back to site</a></p>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

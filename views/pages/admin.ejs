@@ -1,0 +1,175 @@
+<%- include('../partials/head') %>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero__inner">
+      <p class="eyebrow">Admin panel</p>
+      <h1 class="page-title">Server <em>management</em></h1>
+      <p class="page-lede">Signed in as <strong><%= adminUser %></strong>. Manage announcements, events and important notices shown to players on the public site.</p>
+      <form action="/admin/logout" method="post" style="display:inline"><button class="btn btn--ghost reveal" style="--reveal-delay:200ms" type="submit">Sign out</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="admin-grid">
+      <!-- Announcements -->
+      <div class="admin-panel glass reveal">
+        <div class="admin-panel__head">
+          <h2>Announcements</h2>
+          <span class="admin-count"><%= (announcements || []).length %></span>
+        </div>
+        <p class="admin-lede">Shown at the top of the home page for all players.</p>
+
+        <form action="/admin/announcements" method="post" enctype="multipart/form-data" class="admin-create glass--soft reveal" style="--reveal-delay:100ms">
+          <div class="create-fields">
+            <div class="form-field">
+              <label>Title</label>
+              <input type="text" name="title" required placeholder="e.g. New survival season starting Saturday">
+            </div>
+            <div class="form-field">
+              <label>Message</label>
+              <textarea name="body" required rows="2" placeholder="What should players know?"></textarea>
+            </div>
+            <div class="form-field">
+              <label>Image (optional)</label>
+              <input type="file" name="image" accept="image/*">
+            </div>
+          </div>
+          <button class="btn btn--primary" type="submit">Post announcement</button>
+        </form>
+
+        <% if (!announcements || announcements.length === 0) { %>
+        <p class="admin-empty">No announcements yet.</p>
+        <% } else { %>
+        <div class="admin-list">
+          <% announcements.forEach(function (a) { %>
+          <div class="admin-item glass--soft reveal">
+            <div class="admin-item__body">
+              <% if (a.image) { %><img src="<%= a.image %>" alt="" class="admin-item__img" loading="lazy"><% } %>
+              <div class="admin-item__text">
+                <span class="admin-item__title"><%= a.title %></span>
+                <span class="admin-item__meta"><%= new Date(a.createdAt).toLocaleDateString() %></span>
+                <p><%= a.body %></p>
+              </div>
+            </div>
+            <form action="/admin/announcements/<%= a.id %>/delete" method="post" style="margin:0">
+              <button class="btn btn--ghost btn--sm" type="submit" onclick="return confirm('Delete this announcement?')">Delete</button>
+            </form>
+          </div>
+          <% }); %>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- Events -->
+      <div class="admin-panel glass reveal" style="--reveal-delay:80ms">
+        <div class="admin-panel__head">
+          <h2>Events</h2>
+          <span class="admin-count"><%= (events || []).length %></span>
+        </div>
+        <p class="admin-lede">Upcoming server events shown on the events section.</p>
+
+        <form action="/admin/events" method="post" enctype="multipart/form-data" class="admin-create glass--soft reveal" style="--reveal-delay:180ms">
+          <div class="create-fields">
+            <div class="form-field">
+              <label>Event title</label>
+              <input type="text" name="title" required placeholder="e.g. SkyWars tournament">
+            </div>
+            <div class="form-field">
+              <label>Date</label>
+              <input type="date" name="date" required>
+            </div>
+            <div class="form-field">
+              <label>Time</label>
+              <input type="time" name="time" required>
+            </div>
+            <div class="form-field">
+              <label>Details</label>
+              <textarea name="body" required rows="2" placeholder="What happens and how to join?"></textarea>
+            </div>
+            <div class="form-field">
+              <label>Image (optional)</label>
+              <input type="file" name="image" accept="image/*">
+            </div>
+          </div>
+          <button class="btn btn--glass" type="submit">Create event</button>
+        </form>
+
+        <% if (!events || events.length === 0) { %>
+        <p class="admin-empty">No events yet.</p>
+        <% } else { %>
+        <div class="admin-list">
+          <% events.forEach(function (e) { %>
+          <div class="admin-item glass--soft reveal">
+            <div class="admin-item__body">
+              <% if (e.image) { %><img src="<%= e.image %>" alt="" class="admin-item__img" loading="lazy"><% } %>
+              <div class="admin-item__text">
+                <span class="admin-item__title"><%= e.title %></span>
+                <span class="admin-item__meta"><%= e.date %> at <%= e.time %></span>
+                <p><%= e.body %></p>
+              </div>
+            </div>
+            <form action="/admin/events/<%= e.id %>/delete" method="post" style="margin:0">
+              <button class="btn btn--ghost btn--sm" type="submit" onclick="return confirm('Delete this event?')">Delete</button>
+            </form>
+          </div>
+          <% }); %>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- Important notices -->
+      <div class="admin-panel glass reveal" style="--reveal-delay:160ms">
+        <div class="admin-panel__head">
+          <h2>Important notices</h2>
+          <span class="admin-count"><%= (importantThings || []).length %></span>
+        </div>
+        <p class="admin-lede">Key server info players should see (rules, updates, reminders).</p>
+
+        <form action="/admin/important" method="post" class="admin-create glass--soft reveal" style="--reveal-delay:240ms">
+          <div class="create-fields">
+            <div class="form-field">
+              <label>Title</label>
+              <input type="text" name="title" required placeholder="e.g. Server rules updated">
+            </div>
+            <div class="form-field">
+              <label>Message</label>
+              <textarea name="body" required rows="2" placeholder="What's important?"></textarea>
+            </div>
+            <div class="form-field">
+              <label>Link (optional)</label>
+              <input type="url" name="link" placeholder="https://discord.gg/gjsmp">
+            </div>
+          </div>
+          <button class="btn btn--ghost" type="submit">Post notice</button>
+        </form>
+
+        <% if (!importantThings || importantThings.length === 0) { %>
+        <p class="admin-empty">No important notices yet.</p>
+        <% } else { %>
+        <div class="admin-list">
+          <% importantThings.forEach(function (i) { %>
+          <div class="admin-item glass--soft reveal">
+            <div class="admin-item__body">
+              <div class="admin-item__text">
+                <span class="admin-item__title"><%= i.title %></span>
+                <span class="admin-item__meta"><%= new Date(i.createdAt).toLocaleDateString() %></span>
+                <p><%= i.body %></p>
+                <% if (i.link) { %><a href="<%= i.link %>" class="admin-item__link" target="_blank" rel="noopener">Open link →</a><% } %>
+              </div>
+            </div>
+            <form action="/admin/important/<%= i.id %>/delete" method="post" style="margin:0">
+              <button class="btn btn--ghost btn--sm" type="submit" onclick="return confirm('Delete this notice?')">Delete</button>
+            </form>
+          </div>
+          <% }); %>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

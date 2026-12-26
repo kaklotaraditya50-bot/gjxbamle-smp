@@ -1,0 +1,206 @@
+<%
+  const sname = data.server ? data.server.name : 'GJ SMP';
+  const inGames = data.games.some(function (g) { return g.id === page; });
+  const ariaCurrent = function (active) { return active ? ' aria-current="page"' : ''; };
+  const pageTitle = typeof game !== 'undefined' && game
+    ? game.name + ' — ' + sname
+    : typeof plugin !== 'undefined' && plugin
+      ? plugin.name + ' — Plugins — ' + sname
+      : page === 'home'
+        ? sname + ' — Minecraft Server'
+        : page === '404'
+          ? 'Page not found — ' + sname
+          : page === 'api'
+            ? 'API & Plugin Hooks — ' + sname
+            : page.charAt(0).toUpperCase() + page.slice(1).replace(/-/g, ' ') + ' — ' + sname;
+  const pageDesc = page === 'home'
+    ? sname + ' is a premium Minecraft server with ten game modes, competitive leaderboards and a community that never logs off. Java and Bedrock supported.'
+    : typeof game !== 'undefined' && game
+      ? game.name + ' on ' + sname + ' — ' + game.tagline + ' Learn how to play, read tips and see the top players.'
+      : typeof plugin !== 'undefined' && plugin
+        ? plugin.tagline + ' — ' + plugin.name + ' for Paper ' + plugin.mcVersions + '.'
+        : sname + ' Minecraft server — stats, leaderboards, game modes, ranks, plugins and API documentation.';
+%><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title><%= pageTitle %></title>
+<meta name="description" content="<%= pageDesc %>">
+<meta name="theme-color" content="#f7f9fc">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/pages.css">
+<link rel="icon" href="/img/favicon.png">
+</head>
+<body class="page-<%= page %>">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.4 9-7.2 9 7.2V20a1 1 0 0 1-1 1h-5.2v-6.4H9.2V21H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="i-stats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4v1a4 4 0 0 0 3 3.9M17 6h3v1a4 4 0 0 1-3 3.9"/></symbol>
+  <symbol id="i-games" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="12" rx="5.5"/><path d="M7 11v4M5 13h4M16.5 12h.01M19 14.5h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.5 3 1.1-6.3L3 9.6l6.3-.9Z"/></symbol>
+  <symbol id="i-vote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.2 2.5 2.4 4.7-5.2"/></symbol>
+  <symbol id="i-plugin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a2.5 2.5 0 0 1 5 0V6h4a1 1 0 0 1 1 1v4h-1.5a2.5 2.5 0 0 0 0 5H19v4a1 1 0 0 1-1 1h-4v-1.5a2.5 2.5 0 0 0-5 0V21H5a1 1 0 0 1-1-1v-4h1.5a2.5 2.5 0 0 0 0-5H4V7a1 1 0 0 1 1-1h4Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l10.9-6.86a1.05 1.05 0 0 0 0-1.8L9.56 4.24A1.05 1.05 0 0 0 8 5.14Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></symbol>
+</svg>
+
+<div class="atmosphere" aria-hidden="true">
+  <div class="atmosphere__orb atmosphere__orb--1"></div>
+  <div class="atmosphere__orb atmosphere__orb--2"></div>
+  <div class="atmosphere__orb atmosphere__orb--3"></div>
+  <div class="atmosphere__grid"></div>
+</div>
+
+<header class="app-bar" id="siteHeader" data-lg="1.5">
+  <div class="app-bar__inner">
+    <a href="/" class="brand" aria-label="GJ SMP home">
+      <span class="brand-mark"><img src="/img/favicon.png" alt="" width="32" height="32"></span>
+      <span class="brand-text">GJ <em>SMP</em></span>
+    </a>
+
+    <form class="search-pill" role="search" action="/leaderboard" method="get">
+      <button class="search-pill__submit" type="submit" aria-label="Search players">
+        <svg class="search-pill__icon" aria-hidden="true"><use href="#i-search"/></svg>
+      </button>
+      <input type="search" name="q" placeholder="Search players" aria-label="Search players" autocomplete="off" spellcheck="false">
+      <span class="search-pill__hint" aria-hidden="true">/</span>
+    </form>
+
+    <div class="app-bar__actions">
+      <% if (isAdmin) { %>
+        <a href="/admin" class="btn btn--ghost btn--sm" style="--badge:true">Admin <span class="badge">ADMIN</span></a>
+        <form action="/admin/logout" method="post" style="display:inline">
+          <button class="btn btn--ghost btn--sm" type="submit">Sign out</button>
+        </form>
+      <% } else { %>
+        <a href="/admin/login" class="btn btn--ghost btn--sm">Admin login</a>
+      <% } %>
+      <button class="nav-ip js-copy-ip" type="button" data-copy="<%= data.server.ip %>" aria-label="Copy server IP <%= data.server.ip %>">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="nav-ip__text"><%= data.server.ip %></span>
+        <svg class="nav-ip__icon" aria-hidden="true"><use href="#i-copy"/></svg>
+      </button>
+      <a href="/#join" class="btn btn--primary btn--sm">Play now</a>
+    </div>
+  </div>
+</header>
+
+<aside class="rail glass" aria-label="Primary">
+  <p class="rail__label">Browse</p>
+  <a href="/" class="rail__item<%= page === 'home' ? ' is-active' : '' %>"<%- ariaCurrent(page === 'home') %>>
+    <svg class="rail__icon" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span>
+  </a>
+  <a href="/stats" class="rail__item<%= page === 'stats' ? ' is-active' : '' %>"<%- ariaCurrent(page === 'stats') %>>
+    <svg class="rail__icon" aria-hidden="true"><use href="#i-stats"/></svg><span>Stats</span>
+  </a>
+  <a href="/leaderboard" class="rail__item<%= page === 'leaderboard' ? ' is-active' : '' %>"<%- ariaCurrent(page === 'leaderboard') %>>
+    <svg class="rail__icon" aria-hidden="true"><use href="#i-trophy"/></svg><span>Leaderboard</span>
+  </a>
+  <a href="/#game-modes" class="rail__item<%= inGames ? ' is-active' : '' %>"<%- ariaCurrent(inGames) %>>
+    <svg class="rail__icon" aria-hidden="true"><use href="#i-games"/></svg><span>Minigames</span>
+  </a>
+  <a href="/ranks" class="rail__item<%= page === 'ranks' ? ' is-active' : '' %>"<%- ariaCurrent(page === 'ranks') %>>
+    <svg class="rail__icon" aria-hidden="true"><use href="#i-star"/></svg><span>Ranks</span>
+  </a>
+  <a href="/votes" class="rail__item<%= page === 'votes' ? ' is-active' : '' %>"<%- ariaCurrent(page === 'votes') %>>
+    <svg class="rail__icon" aria-hidden="true"><use href="#i-vote"/></svg><span>Votes</span>
+  </a>
+  <a href="https://ogbaazigar-store.vercel.app/" class="rail__item" target="_blank" rel="noopener">
+    <svg class="rail__icon" aria-hidden="true"><use href="#i-plugin"/></svg><span>Plugins</span>
+  </a>
+  <% if (isAdmin) { %>
+  <a href="/api" class="rail__item<%= page === 'api' ? ' is-active' : '' %>"<%- ariaCurrent(page === 'api') %>>
+    <svg class="rail__icon" aria-hidden="true"><use href="#i-code"/></svg><span>API docs</span>
+  </a>
+  <% } %>
+
+  <div class="rail__foot">
+    <button class="rail__ip js-copy-ip" type="button" data-copy="<%= data.server.ip %>">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span><%= data.server.ip %></span>
+      <svg aria-hidden="true"><use href="#i-copy"/></svg>
+    </button>
+    <a href="/#join" class="btn btn--primary btn--block">Play now</a>
+  </div>
+</aside>
+
+<nav class="tab-bar" aria-label="Primary mobile" data-lg="1.7">
+  <a href="/" class="tab-bar__item<%= page === 'home' ? ' is-active' : '' %>"<%- ariaCurrent(page === 'home') %>>
+    <span class="tab-bar__icon"><svg aria-hidden="true"><use href="#i-home"/></svg></span><span>Home</span>
+  </a>
+  <a href="/#game-modes" class="tab-bar__item<%= inGames ? ' is-active' : '' %>"<%- ariaCurrent(inGames) %>>
+    <span class="tab-bar__icon"><svg aria-hidden="true"><use href="#i-games"/></svg></span><span>Games</span>
+  </a>
+  <a href="/leaderboard" class="tab-bar__item<%= page === 'leaderboard' ? ' is-active' : '' %>"<%- ariaCurrent(page === 'leaderboard') %>>
+    <span class="tab-bar__icon"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><span>Leaders</span>
+  </a>
+  <a href="/ranks" class="tab-bar__item<%= page === 'ranks' ? ' is-active' : '' %>"<%- ariaCurrent(page === 'ranks') %>>
+    <span class="tab-bar__icon"><svg aria-hidden="true"><use href="#i-star"/></svg></span><span>Store</span>
+  </a>
+  <button class="tab-bar__item" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSheet">
+    <span class="tab-bar__icon"><svg aria-hidden="true"><use href="#i-more"/></svg></span><span>More</span>
+  </button>
+</nav>
+
+<div class="mobile-sheet" id="mobileSheet" aria-hidden="true" data-lg="1.3">
+  <div class="mobile-sheet__handle" aria-hidden="true"></div>
+  <div class="mobile-sheet__top">
+    <p class="mobile-sheet__title">Menu</p>
+    <button class="mobile-sheet__close" type="button" aria-label="Close menu" data-sheet-close>
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+
+  <nav class="mobile-sheet__nav" aria-label="All pages">
+    <a href="/" class="<%= page === 'home' ? 'is-active' : '' %>"<%- ariaCurrent(page === 'home') %>>Home <span>01</span></a>
+    <a href="/stats" class="<%= page === 'stats' ? 'is-active' : '' %>"<%- ariaCurrent(page === 'stats') %>>Stats <span>02</span></a>
+    <a href="/leaderboard" class="<%= page === 'leaderboard' ? 'is-active' : '' %>"<%- ariaCurrent(page === 'leaderboard') %>>Leaderboard <span>03</span></a>
+    <a href="/ranks" class="<%= page === 'ranks' ? 'is-active' : '' %>"<%- ariaCurrent(page === 'ranks') %>>Ranks <span>04</span></a>
+    <a href="/votes" class="<%= page === 'votes' ? 'is-active' : '' %>"<%- ariaCurrent(page === 'votes') %>>Votes <span>05</span></a>
+    <a href="https://ogbaazigar-store.vercel.app/" class="<%= page === 'plugins' ? 'is-active' : '' %>" target="_blank" rel="noopener">Plugins <span>06</span></a>
+    <% if (isAdmin) { %>
+    <a href="/api" class="<%= page === 'api' ? 'is-active' : '' %>"<%- ariaCurrent(page === 'api') %>>API <span>07</span></a>
+    <% } %>
+  </nav>
+
+  <p class="mobile-sheet__label">Game modes</p>
+  <div class="mobile-sheet__games">
+    <% data.games.forEach(function (g) { %>
+    <a href="/minigames/<%= g.id %>" class="mobile-sheet__game <%= page === g.id ? 'is-active' : '' %>"<%- ariaCurrent(page === g.id) %>>
+      <% if (g.icon && g.icon.startsWith('/')) { %><img src="<%= g.icon %>" alt="" loading="lazy" width="24" height="24"><% } else { %><span aria-hidden="true"><%= g.icon %></span><% } %>
+      <span><%= g.name %></span>
+    </a>
+    <% }); %>
+  </div>
+
+  <div class="mobile-sheet__footer">
+    <button class="mobile-sheet__ip js-copy-ip" type="button" data-copy="<%= data.server.ip %>">
+      <span><%= data.server.ip %></span>
+      <span aria-hidden="true">TAP TO COPY</span>
+    </button>
+    <% if (isAdmin) { %>
+    <div class="mobile-sheet__admin">
+      <a href="/admin" class="mobile-sheet__admin-link">Admin panel</a>
+      <form action="/admin/logout" method="post" style="margin-top:8px">
+        <button type="submit" class="mobile-sheet__admin-link" style="background:none;border:none;color:var(--ink-3);cursor:pointer;width:100%;text-align:left;padding:0">Sign out</button>
+      </form>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<main id="main">

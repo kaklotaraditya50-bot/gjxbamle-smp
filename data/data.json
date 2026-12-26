@@ -1,0 +1,2376 @@
+{
+  "server": {
+    "name": "GJ x BAMLE SMP",
+    "ip": "gjsmp.mcsh.gg",
+    "version": "Paper 1.21.11",
+    "launched": "May 25, 2026",
+    "uniquePlayers": "-",
+    "totalPlaytimeHours": "-",
+    "activeStaff": 2,
+    "discordMembers": "-"
+  },
+  "status": {
+    "onlinePlayers": "-",
+    "peakToday": "-",
+    "uptime30d": "-",
+    "uptimeDuration": "-",
+    "tps": 20,
+    "memoryUsed": "-",
+    "memoryTotal": "-",
+    "entities": "-",
+    "cpuLoad": "-",
+    "maintenance": {
+      "scheduled": "None",
+      "duration": "-",
+      "progress": "-"
+    }
+  },
+  "announcements": [
+    {
+      "id": "5e174b2bae16b942",
+      "title": "LifeSteal Coming Soon",
+      "body": "Buy Paid Ranks,Get Stuffs",
+      "image": "/uploads/70193f87a253604a920553afce099503",
+      "createdAt": "2026-12-26T04:42:40.120Z"
+    }
+  ],
+  "events": [],
+  "importantThings": [],
+  "worlds": [
+    {
+      "name": "Survival",
+      "players": 18
+    },
+    {
+      "name": "SkyWars",
+      "players": 18
+    },
+    {
+      "name": "BedWars",
+      "players": 24
+    },
+    {
+      "name": "Lifesteal",
+      "players": 16
+    },
+    {
+      "name": "Lobby",
+      "players": 42
+    },
+    {
+      "name": "Hide & Seek",
+      "players": 12
+    },
+    {
+      "name": "Murder Mystery",
+      "players": 12
+    },
+    {
+      "name": "Duels",
+      "players": 8
+    }
+  ],
+  "games": [
+    {
+      "id": "skywars",
+      "icon": "/img/games/cobblestone.png",
+      "banner": "/img/games/skywars-icon.jpg",
+      "name": "SkyWars",
+      "tagline": "Last player standing in floating arenas.",
+      "color": "#4ade80",
+      "players": 18,
+      "gamesRunning": "5",
+      "gamesWaiting": "12",
+      "totalArenas": "24",
+      "totalPlayers": "8,432",
+      "topPlayer": "xShatterZz",
+      "topStat": "1,876 kills",
+      "about": "SkyWars drops 12 players onto individual islands floating in the void. Each island has chests with weapons, blocks, and gear. Loot fast, bridge to neighboring islands, and eliminate everyone to be the last one standing. Matches last 3-8 minutes.",
+      "howToPlay": [
+        "Spawn on your island and loot nearby chests for weapons and blocks.",
+        "Bridge or pearl to adjacent islands to find better loot.",
+        "Eliminate other players using swords, bows, and projectiles.",
+        "Use the shrinking border to force players into combat.",
+        "Be the last player alive to win the game."
+      ],
+      "tips": [
+        "Rush mid early for the best loot before others get there.",
+        "Always keep blocks to bridge away from danger.",
+        "Enchant your sword as soon as possible.",
+        "Use snowballs or eggs to knock players off bridges.",
+        "Listen for chest opening sounds to track nearby enemies."
+      ]
+    },
+    {
+      "id": "bedwars",
+      "icon": "/img/games/bedwars-icon.webp",
+      "banner": "/img/games/bedwars-logo.png",
+      "name": "BedWars",
+      "tagline": "Protect your bed. Destroy theirs. Win.",
+      "color": "#f59e0b",
+      "players": 24,
+      "gamesRunning": "8",
+      "gamesWaiting": "18",
+      "totalArenas": "32",
+      "totalPlayers": "12,847",
+      "topPlayer": "BedBuster_YT",
+      "topStat": "2,102 kills",
+      "about": "BedWars is a team-based strategy game where each team has a bed. As long as your bed exists, you respawn after death. Lose your bed and you’re out permanently. Gather iron, gold, and diamonds from generators to buy gear and destroy enemy beds.",
+      "howToPlay": [
+        "Protect your bed with blocks — it’s your respawn point.",
+        "Collect iron, gold, and diamonds from resource generators.",
+        "Buy swords, armor, tools, and blocks from the shopkeeper.",
+        "Bridge to enemy islands and break their bed.",
+        "Eliminate all players on teams without beds to win."
+      ],
+      "tips": [
+        "Always place multiple layers around your bed.",
+        "Assign roles: one defender, one rusher, two gatherers.",
+        "Buy a pickaxe early to break through defenses faster.",
+        "Use fireballs to destroy bridges and slow down rushers.",
+        "Diamond upgrades at the forge benefit the whole team."
+      ]
+    },
+    {
+      "id": "tntrun",
+      "icon": "/img/games/tnt.png",
+      "banner": "/img/games/tntrun-logo.png",
+      "name": "TNTRun",
+      "tagline": "Run. Don’t fall. Last one wins.",
+      "color": "#ef4444",
+      "players": 8,
+      "gamesRunning": "3",
+      "gamesWaiting": "6",
+      "totalArenas": "12",
+      "totalPlayers": "4,219",
+      "topPlayer": "VoidWalker99",
+      "topStat": "984 falls caused",
+      "about": "TNTRun is a fast-paced parkour-PvP hybrid. Players run across layers of TNT blocks that quickly disappear after being stepped on. The goal is to survive by staying on the remaining blocks while other players fall through. As the match progresses, layers collapse and the action intensifies.",
+      "howToPlay": [
+        "Run across TNT blocks — they disappear seconds after you step on them.",
+        "Force other players into gaps you create.",
+        "Drop to lower layers when your current layer is gone.",
+        "Use sprinting to cover more ground quickly.",
+        "Be the last player standing to win."
+      ],
+      "tips": [
+        "Run in unpredictable patterns to avoid being followed.",
+        "Create gaps near other players, not where you plan to run.",
+        "Save sprint for when you need to escape a collapsing area.",
+        "Watch the mini-map to track where other players are.",
+        "Stay near the center — edges collapse faster."
+      ]
+    },
+    {
+      "id": "tnttag",
+      "icon": "/img/games/name-tag.png",
+      "banner": "/img/games/tnttag-logo.png",
+      "name": "TNTTag",
+      "tagline": "Pass the bomb before it’s too late.",
+      "color": "#f97316",
+      "players": 6,
+      "gamesRunning": "2",
+      "gamesWaiting": "5",
+      "totalArenas": "10",
+      "totalPlayers": "3,548",
+      "topPlayer": "FuseMaster_99",
+      "topStat": "1,247 survives",
+      "about": "TNTTag is a deadly game of hot potato. One player starts with a lit TNT above their head. Run close to another player to pass the TNT before it explodes. If the TNT explodes while you carry it, you’re out. The last player never tagged wins the round.",
+      "howToPlay": [
+        "When you have the TNT, run toward other players to pass it.",
+        "Avoid players who are trying to tag you with the TNT.",
+        "Use blocks and terrain to break line of sight.",
+        "Time your movements — the TNT fuse gets shorter each pass.",
+        "Survive longer than everyone else to win."
+      ],
+      "tips": [
+        "Don’t run directly at someone — they’ll dodge. Corner them instead.",
+        "Use walls and obstacles to trap other players in tight spaces.",
+        "When the fuse is short, make risky plays.",
+        "Watch the fuse timer above your head.",
+        "Stay calm — panicking makes you predictable."
+      ]
+    },
+    {
+      "id": "hide-and-seek",
+      "icon": "/img/games/oak-log.png",
+      "banner": "/img/games/hide-and-seek-banner.png",
+      "name": "Hide & Seek",
+      "tagline": "Blend in or hunt them down.",
+      "color": "#22d3ee",
+      "players": 12,
+      "gamesRunning": "4",
+      "gamesWaiting": "9",
+      "totalArenas": "16",
+      "totalPlayers": "6,213",
+      "topPlayer": "GhostBlock_",
+      "topStat": "892 rounds hidden",
+      "about": "One team hides, one team seeks. Hiders spawn as blocks that blend into the environment. Seekers have a limited time to find and tag all hiders. Hiders can move when seekers aren’t looking but must stay still when spotted.",
+      "howToPlay": [
+        "HIDERS: Right-click on a block to copy its appearance and blend in.",
+        "HIDERS: Move carefully when seekers aren’t looking your way.",
+        "SEEKERS: Tag hiders by hitting them with your melee weapon.",
+        "SEEKERS: Use your compass to get a general direction of nearby hiders.",
+        "HIDERS win if any survive until time runs out. Seekers win if all are found."
+      ],
+      "tips": [
+        "HIDERS: Choose common blocks that fit the environment.",
+        "HIDERS: Stay still when seekers are near.",
+        "SEEKERS: Check block clusters that look unnatural.",
+        "SEEKERS: Corner rooms methodically.",
+        "HIDERS: Change your disguise every round."
+      ]
+    },
+    {
+      "id": "murder-mystery",
+      "icon": "/img/games/diamond-sword.png",
+      "banner": "/img/games/murder-mystery-logo.png",
+      "name": "Murder Mystery",
+      "tagline": "Find the killer. Survive the night.",
+      "color": "#a855f7",
+      "players": 12,
+      "gamesRunning": "4",
+      "gamesWaiting": "10",
+      "totalArenas": "18",
+      "totalPlayers": "7,891",
+      "topPlayer": "Sherlock_YT",
+      "topStat": "1,456 murderer kills",
+      "about": "A social deduction game set in a themed map. One player is secretly the Murderer, one is the Detective, and everyone else is an Innocent. The Murderer eliminates innocents without being caught. The Detective must identify and kill the Murderer. Innocents collect gold to buy a sword and defend themselves.",
+      "howToPlay": [
+        "INNOCENTS: Gather gold ingots scattered around the map.",
+        "INNOCENTS: Buy a sword from the secret shop with 10 gold.",
+        "DETECTIVE: You have a bow — use it to kill the Murderer.",
+        "MURDERER: Eliminate everyone without being seen or caught.",
+        "Survivors win when the Murderer is killed."
+      ],
+      "tips": [
+        "INNOCENTS: Stick together — the Murderer avoids groups.",
+        "INNOCENTS: Don’t reveal your sword until you see the Murderer.",
+        "DETECTIVE: Don’t shoot randomly — you can kill innocents too.",
+        "MURDERER: Blend in by collecting gold like an innocent.",
+        "MURDERER: Strike when others are distracted."
+      ]
+    },
+    {
+      "id": "color-blocks",
+      "icon": "/img/games/white-wool.png",
+      "name": "Color Blocks",
+      "tagline": "Stand on the right color or fall.",
+      "color": "#ec4899",
+      "players": 10,
+      "gamesRunning": "3",
+      "gamesWaiting": "7",
+      "totalArenas": "14",
+      "totalPlayers": "5,102",
+      "topPlayer": "RainbowDash",
+      "topStat": "876 wins",
+      "about": "A fast-reaction parkour game where the floor is made of colored blocks. Each round a color is called out and all blocks of other colors disappear. Players must jump to the correct color before the floor drops beneath them. The last player standing wins.",
+      "howToPlay": [
+        "A color is announced at the start of each round.",
+        "Stand on a block of the matching color before time runs out.",
+        "All wrong-colored blocks disappear, dropping anyone standing on them.",
+        "Surviving players advance to the next round.",
+        "Last player standing wins the game."
+      ],
+      "tips": [
+        "Stay in the center of the platform — edges give fewer options.",
+        "Watch for patterns in the color sequences.",
+        "Don’t follow other players — they might be wrong.",
+        "Memorize the block layout so you know where safe spots are.",
+        "Move early — don’t wait until the last second."
+      ],
+      "banner": "/img/games/color-blocks-logo.png"
+    },
+    {
+      "id": "survival",
+      "icon": "/img/games/grass-block.png",
+      "name": "Survival",
+      "tagline": "Build. Mine. Thrive.",
+      "color": "#84cc16",
+      "players": 32,
+      "gamesRunning": "1",
+      "gamesWaiting": "0",
+      "totalArenas": "1",
+      "totalPlayers": "18,456",
+      "topPlayer": "BuilderMan_22",
+      "topStat": "Level 50",
+      "about": "A classic survival multiplayer experience with quality-of-life improvements. Claim land to protect your builds, trade with other players at the server shop, form towns, and explore a massive 20k x 20k world. Economy, McMMO skills, and player warps make this a rich, long-term experience.",
+      "howToPlay": [
+        "Use a golden shovel to claim land (sneak + right-click corners).",
+        "Build a base, mine resources, and farm food to survive.",
+        "Earn money by selling items at the server shop.",
+        "Join or create a town with other players.",
+        "Explore the world, fight mobs, and level up your McMMO skills."
+      ],
+      "tips": [
+        "Claim your base early — unclaimed land can be griefed.",
+        "Join the server Discord for trading and community events.",
+        "Invest in a good set of tools with enchantments first.",
+        "Build a mob farm early for XP and rare drops.",
+        "Use /warp to discover player-built shops and attractions."
+      ]
+    },
+    {
+      "id": "lifesteal",
+      "icon": "/img/games/lifesteal-icon.png",
+      "name": "Lifesteal",
+      "tagline": "Steal to survive. Kill to win.",
+      "color": "#dc2626",
+      "players": 16,
+      "gamesRunning": "4",
+      "gamesWaiting": "11",
+      "totalArenas": "20",
+      "totalPlayers": "9,876",
+      "topPlayer": "VampireSlayer",
+      "topStat": "3,214 kills",
+      "about": "A brutal PvP mode where health is the ultimate resource. Every hit on an enemy steals hearts from them and gives them to you. Lose all your hearts and you’re permanently eliminated. The last player with any hearts remaining wins. Kill streaks grant bonus hearts and abilities.",
+      "howToPlay": [
+        "Every hit on a player steals 1 heart from them and gives it to you.",
+        "If you reach 0 hearts, you are eliminated from the game.",
+        "Kill streaks grant bonus max hearts and special abilities.",
+        "Health does not regenerate naturally — you must steal it.",
+        "Last player with hearts remaining wins the game."
+      ],
+      "tips": [
+        "Don’t engage in prolonged fights — third-parties will clean up.",
+        "Use the environment to escape and heal when low on hearts.",
+        "Target high-heart players early before they become too strong.",
+        "Team up temporarily to eliminate the strongest player.",
+        "Invest in diamond armor — protection beats a sharp sword."
+      ]
+    },
+    {
+      "id": "duels",
+      "icon": "/img/games/mace.png",
+      "name": "Duels",
+      "tagline": "One versus one. No luck. All skill.",
+      "color": "#f97316",
+      "players": 15,
+      "gamesRunning": "6",
+      "gamesWaiting": "9",
+      "totalArenas": "18",
+      "totalPlayers": "6,543",
+      "topPlayer": "DuelMasterX",
+      "topStat": "847 wins",
+      "about": "Duels is a pure 1v1 PvP mode where your gear, skill, and game sense determine the winner. Fight across themed arenas with standardized kits. No fall damage, no third parties — just you and your opponent. Best of 3 rounds wins the match.",
+      "howToPlay": [
+        "Select your kit and arena before the match starts.",
+        "Face your opponent in a closed 1v1 arena.",
+        "Win the round by killing your opponent or forcing them out.",
+        "First to reach 3 round wins claims victory.",
+        "Move on to face new challengers or queue again."
+      ],
+      "tips": [
+        "Master rod and bow combos to gain the upper hand.",
+        "Learn to W-tap and strafe to take less knockback.",
+        "Use your rod to crit — it resets your opponent’s sprint.",
+        "Keep your hunger bar full — saturation affects regen.",
+        "Switch to a shield mid-fight to block critical hits."
+      ],
+      "banner": "/img/games/duels-logo.png"
+    }
+  ],
+  "ranks": [
+    {
+      "name": "VIP",
+      "price": 59,
+      "perks": [
+        "Join full server",
+        "Colored chat",
+        "VIP tag in chat",
+        "2x coin multiplier"
+      ],
+      "featured": false
+    },
+    {
+      "name": "VIP+",
+      "price": 119,
+      "perks": [
+        "All VIP perks",
+        "Animated chat tags",
+        "/nick command",
+        "3x coin multiplier"
+      ],
+      "featured": false
+    },
+    {
+      "name": "Warrior",
+      "price": 169,
+      "perks": [
+        "All VIP+ perks",
+        "Custom join message",
+        "4x coin multiplier",
+        "Kill effect cosmetic"
+      ],
+      "featured": false
+    },
+    {
+      "name": "Knight",
+      "price": 229,
+      "perks": [
+        "All Warrior perks",
+        "Particle trail",
+        "5x coin multiplier",
+        "2 pet slots"
+      ],
+      "featured": false
+    },
+    {
+      "name": "King",
+      "price": 299,
+      "perks": [
+        "All Knight perks",
+        "Custom lobby gadget",
+        "6x coin multiplier",
+        "Daily crate"
+      ],
+      "featured": false
+    },
+    {
+      "name": "Emperor",
+      "price": 399,
+      "perks": [
+        "All King perks",
+        "All gadgets unlocked",
+        "8x coin multiplier",
+        "4 pet slots"
+      ],
+      "featured": false
+    },
+    {
+      "name": "God",
+      "price": 499,
+      "perks": [
+        "All Emperor perks",
+        "Exclusive god title",
+        "10x coin multiplier",
+        "6 pet slots"
+      ],
+      "featured": false
+    }
+  ],
+  "currencyRanks": [
+    {
+      "name": "Coin Champion",
+      "currency": "coins",
+      "price": 10000,
+      "perks": [
+        "10,000 bonus coins",
+        "1.5x coin earnings for 30 days",
+        "Exclusive coin shop skins",
+        "Trade permission"
+      ]
+    },
+    {
+      "name": "Gem Champion",
+      "currency": "gems",
+      "price": 750,
+      "perks": [
+        "750 bonus gems",
+        "Daily gem drop for 30 days",
+        "Exclusive gem trails",
+        "Unlock gem-only cosmetics"
+      ]
+    },
+    {
+      "name": "Shard Champion",
+      "currency": "shards",
+      "price": 400,
+      "perks": [
+        "400 bonus shards",
+        "Shard smelter upgrade",
+        "Exclusive shard aura",
+        "Craft shard-only titles"
+      ]
+    }
+  ],
+  "leaderboard": {
+    "overall": [
+      {
+        "name": "xShatterZz",
+        "level": 42,
+        "kills": 2847,
+        "wins": 532,
+        "kd": 5.34,
+        "time": "1,247h",
+        "losses": 533,
+        "playtimeHours": 1247
+      },
+      {
+        "name": "NightHawk_YT",
+        "level": 38,
+        "kills": 2612,
+        "wins": 489,
+        "kd": 5.12,
+        "time": "1,102h",
+        "losses": 510,
+        "playtimeHours": 1102
+      },
+      {
+        "name": "BlockBuster99",
+        "level": 35,
+        "kills": 2398,
+        "wins": 445,
+        "kd": 4.87,
+        "time": "987h",
+        "losses": 492,
+        "playtimeHours": 987
+      },
+      {
+        "name": "PixelWarden",
+        "level": 33,
+        "kills": 2187,
+        "wins": 401,
+        "kd": 4.65,
+        "time": "876h",
+        "losses": 470,
+        "playtimeHours": 876
+      },
+      {
+        "name": "LunaCraft_GG",
+        "level": 31,
+        "kills": 2012,
+        "wins": 378,
+        "kd": 4.42,
+        "time": "798h",
+        "losses": 455,
+        "playtimeHours": 798
+      },
+      {
+        "name": "MinerPro_22",
+        "level": 29,
+        "kills": 1856,
+        "wins": 345,
+        "kd": 4.18,
+        "time": "712h",
+        "losses": 444,
+        "playtimeHours": 712
+      },
+      {
+        "name": "CreeperKing",
+        "level": 27,
+        "kills": 1702,
+        "wins": 312,
+        "kd": 3.95,
+        "time": "654h",
+        "losses": 431,
+        "playtimeHours": 654
+      },
+      {
+        "name": "EnderDragon64",
+        "level": 25,
+        "kills": 1548,
+        "wins": 289,
+        "kd": 3.72,
+        "time": "598h",
+        "losses": 416,
+        "playtimeHours": 598
+      },
+      {
+        "name": "NetherWart_",
+        "level": 23,
+        "kills": 1394,
+        "wins": 256,
+        "kd": 3.48,
+        "time": "534h",
+        "losses": 401,
+        "playtimeHours": 534
+      },
+      {
+        "name": "RedstoneRanger",
+        "level": 21,
+        "kills": 1240,
+        "wins": 223,
+        "kd": 3.25,
+        "time": "478h",
+        "losses": 382,
+        "playtimeHours": 478
+      },
+      {
+        "name": "SteveMain_",
+        "level": 20,
+        "kills": 1186,
+        "wins": 201,
+        "kd": 3.12,
+        "time": "445h",
+        "losses": 380,
+        "playtimeHours": 445
+      },
+      {
+        "name": "AlexBuilds",
+        "level": 19,
+        "kills": 1132,
+        "wins": 189,
+        "kd": 2.98,
+        "time": "412h",
+        "losses": 380,
+        "playtimeHours": 412
+      },
+      {
+        "name": "DiamondMiner_",
+        "level": 18,
+        "kills": 1078,
+        "wins": 176,
+        "kd": 2.85,
+        "time": "389h",
+        "losses": 378,
+        "playtimeHours": 389
+      },
+      {
+        "name": "LavaRunner",
+        "level": 17,
+        "kills": 1024,
+        "wins": 163,
+        "kd": 2.72,
+        "time": "367h",
+        "losses": 376,
+        "playtimeHours": 367
+      },
+      {
+        "name": "PvPMaster_X",
+        "level": 16,
+        "kills": 970,
+        "wins": 150,
+        "kd": 2.58,
+        "time": "345h",
+        "losses": 376,
+        "playtimeHours": 345
+      },
+      {
+        "name": "CraftyFox_99",
+        "level": 15,
+        "kills": 916,
+        "wins": 138,
+        "kd": 2.45,
+        "time": "324h",
+        "losses": 374,
+        "playtimeHours": 324
+      },
+      {
+        "name": "OreGolem",
+        "level": 14,
+        "kills": 862,
+        "wins": 126,
+        "kd": 2.32,
+        "time": "302h",
+        "losses": 372,
+        "playtimeHours": 302
+      },
+      {
+        "name": "SkyKnight_",
+        "level": 13,
+        "kills": 808,
+        "wins": 114,
+        "kd": 2.18,
+        "time": "281h",
+        "losses": 371,
+        "playtimeHours": 281
+      },
+      {
+        "name": "IronWill",
+        "level": 12,
+        "kills": 754,
+        "wins": 102,
+        "kd": 2.05,
+        "time": "260h",
+        "losses": 368,
+        "playtimeHours": 260
+      },
+      {
+        "name": "GoldRush_YT",
+        "level": 11,
+        "kills": 700,
+        "wins": 90,
+        "kd": 1.92,
+        "time": "240h",
+        "losses": 365,
+        "playtimeHours": 240
+      }
+    ],
+    "skywars": [
+      {
+        "name": "SkyLord_PVP",
+        "level": 37,
+        "kills": 1876,
+        "wins": 312,
+        "kd": 6.01,
+        "time": "654h",
+        "losses": 312,
+        "playtimeHours": 654
+      },
+      {
+        "name": "VoidWalker99",
+        "level": 34,
+        "kills": 1654,
+        "wins": 278,
+        "kd": 5.82,
+        "time": "589h",
+        "losses": 284,
+        "playtimeHours": 589
+      },
+      {
+        "name": "IslandKing",
+        "level": 31,
+        "kills": 1489,
+        "wins": 245,
+        "kd": 5.43,
+        "time": "512h",
+        "losses": 274,
+        "playtimeHours": 512
+      },
+      {
+        "name": "PearlMaster",
+        "level": 28,
+        "kills": 1321,
+        "wins": 212,
+        "kd": 5.12,
+        "time": "445h",
+        "losses": 258,
+        "playtimeHours": 445
+      },
+      {
+        "name": "CloudSurfer",
+        "level": 25,
+        "kills": 1156,
+        "wins": 189,
+        "kd": 4.87,
+        "time": "378h",
+        "losses": 237,
+        "playtimeHours": 378
+      },
+      {
+        "name": "BridgeGod_99",
+        "level": 22,
+        "kills": 998,
+        "wins": 167,
+        "kd": 4.56,
+        "time": "312h",
+        "losses": 219,
+        "playtimeHours": 312
+      },
+      {
+        "name": "MlgWater_",
+        "level": 20,
+        "kills": 876,
+        "wins": 145,
+        "kd": 4.32,
+        "time": "267h",
+        "losses": 203,
+        "playtimeHours": 267
+      },
+      {
+        "name": "LootGoblin",
+        "level": 18,
+        "kills": 754,
+        "wins": 123,
+        "kd": 4.08,
+        "time": "234h",
+        "losses": 185,
+        "playtimeHours": 234
+      },
+      {
+        "name": "EggTossPro",
+        "level": 16,
+        "kills": 632,
+        "wins": 101,
+        "kd": 3.85,
+        "time": "198h",
+        "losses": 164,
+        "playtimeHours": 198
+      },
+      {
+        "name": "VoidWalker22",
+        "level": 14,
+        "kills": 510,
+        "wins": 89,
+        "kd": 3.62,
+        "time": "165h",
+        "losses": 141,
+        "playtimeHours": 165
+      },
+      {
+        "name": "HyperPvP_Pro",
+        "level": 15,
+        "kills": 1258,
+        "wins": 325,
+        "kd": 1.55,
+        "time": "244h",
+        "losses": 812,
+        "playtimeHours": 244
+      },
+      {
+        "name": "EliteSniper_",
+        "level": 16,
+        "kills": 755,
+        "wins": 185,
+        "kd": 4.37,
+        "time": "540h",
+        "losses": 173,
+        "playtimeHours": 540
+      },
+      {
+        "name": "FrostByte_MC",
+        "level": 39,
+        "kills": 1656,
+        "wins": 428,
+        "kd": 2.77,
+        "time": "377h",
+        "losses": 598,
+        "playtimeHours": 377
+      },
+      {
+        "name": "ThunderBoltXx",
+        "level": 11,
+        "kills": 800,
+        "wins": 298,
+        "kd": 1.4,
+        "time": "904h",
+        "losses": 571,
+        "playtimeHours": 904
+      },
+      {
+        "name": "ApexHunter_YT",
+        "level": 38,
+        "kills": 2054,
+        "wins": 340,
+        "kd": 3.77,
+        "time": "983h",
+        "losses": 545,
+        "playtimeHours": 983
+      },
+      {
+        "name": "OmegaGamer_99",
+        "level": 15,
+        "kills": 1022,
+        "wins": 239,
+        "kd": 3.41,
+        "time": "613h",
+        "losses": 300,
+        "playtimeHours": 613
+      },
+      {
+        "name": "QuantumPvP_",
+        "level": 10,
+        "kills": 1458,
+        "wins": 246,
+        "kd": 3.38,
+        "time": "492h",
+        "losses": 431,
+        "playtimeHours": 492
+      },
+      {
+        "name": "ZenMaster_MC",
+        "level": 34,
+        "kills": 774,
+        "wins": 135,
+        "kd": 2.67,
+        "time": "760h",
+        "losses": 290,
+        "playtimeHours": 760
+      },
+      {
+        "name": "RoguePvP_Pro",
+        "level": 26,
+        "kills": 1298,
+        "wins": 88,
+        "kd": 4.72,
+        "time": "725h",
+        "losses": 275,
+        "playtimeHours": 725
+      },
+      {
+        "name": "IceBreaker_X",
+        "level": 30,
+        "kills": 1514,
+        "wins": 389,
+        "kd": 1.21,
+        "time": "597h",
+        "losses": 1251,
+        "playtimeHours": 597
+      }
+    ],
+    "bedwars": [
+      {
+        "name": "BedBuster_YT",
+        "level": 40,
+        "kills": 2102,
+        "wins": 398,
+        "kd": 5.28,
+        "time": "876h",
+        "losses": 398,
+        "playtimeHours": 876
+      },
+      {
+        "name": "TeamPlayer_X",
+        "level": 36,
+        "kills": 1876,
+        "wins": 354,
+        "kd": 5.01,
+        "time": "765h",
+        "losses": 374,
+        "playtimeHours": 765
+      },
+      {
+        "name": "WoolWarrior",
+        "level": 33,
+        "kills": 1645,
+        "wins": 312,
+        "kd": 4.76,
+        "time": "654h",
+        "losses": 346,
+        "playtimeHours": 654
+      },
+      {
+        "name": "ForgeMain",
+        "level": 30,
+        "kills": 1421,
+        "wins": 278,
+        "kd": 4.52,
+        "time": "543h",
+        "losses": 314,
+        "playtimeHours": 543
+      },
+      {
+        "name": "Defender_22",
+        "level": 27,
+        "kills": 1198,
+        "wins": 245,
+        "kd": 4.28,
+        "time": "432h",
+        "losses": 280,
+        "playtimeHours": 432
+      },
+      {
+        "name": "RushGod_99",
+        "level": 24,
+        "kills": 987,
+        "wins": 212,
+        "kd": 4.05,
+        "time": "345h",
+        "losses": 244,
+        "playtimeHours": 345
+      },
+      {
+        "name": "DiamondArmor",
+        "level": 21,
+        "kills": 812,
+        "wins": 178,
+        "kd": 3.82,
+        "time": "278h",
+        "losses": 213,
+        "playtimeHours": 278
+      },
+      {
+        "name": "Claymore_",
+        "level": 18,
+        "kills": 654,
+        "wins": 145,
+        "kd": 3.58,
+        "time": "212h",
+        "losses": 183,
+        "playtimeHours": 212
+      },
+      {
+        "name": "ShopMaster",
+        "level": 15,
+        "kills": 498,
+        "wins": 112,
+        "kd": 3.35,
+        "time": "156h",
+        "losses": 149,
+        "playtimeHours": 156
+      },
+      {
+        "name": "Fireballer",
+        "level": 12,
+        "kills": 345,
+        "wins": 89,
+        "kd": 3.12,
+        "time": "112h",
+        "losses": 111,
+        "playtimeHours": 112
+      },
+      {
+        "name": "HyperPvP_Pro",
+        "level": 23,
+        "kills": 508,
+        "wins": 176,
+        "kd": 3.59,
+        "time": "383h",
+        "losses": 142,
+        "playtimeHours": 383
+      },
+      {
+        "name": "EliteSniper_",
+        "level": 31,
+        "kills": 1421,
+        "wins": 134,
+        "kd": 2,
+        "time": "241h",
+        "losses": 711,
+        "playtimeHours": 241
+      },
+      {
+        "name": "FrostByte_MC",
+        "level": 24,
+        "kills": 797,
+        "wins": 258,
+        "kd": 1.57,
+        "time": "245h",
+        "losses": 508,
+        "playtimeHours": 245
+      },
+      {
+        "name": "ThunderBoltXx",
+        "level": 33,
+        "kills": 666,
+        "wins": 379,
+        "kd": 4.72,
+        "time": "231h",
+        "losses": 141,
+        "playtimeHours": 231
+      },
+      {
+        "name": "ApexHunter_YT",
+        "level": 26,
+        "kills": 257,
+        "wins": 204,
+        "kd": 2.7,
+        "time": "425h",
+        "losses": 95,
+        "playtimeHours": 425
+      },
+      {
+        "name": "OmegaGamer_99",
+        "level": 15,
+        "kills": 2046,
+        "wins": 245,
+        "kd": 3.82,
+        "time": "607h",
+        "losses": 536,
+        "playtimeHours": 607
+      },
+      {
+        "name": "QuantumPvP_",
+        "level": 13,
+        "kills": 1260,
+        "wins": 116,
+        "kd": 1.55,
+        "time": "589h",
+        "losses": 813,
+        "playtimeHours": 589
+      },
+      {
+        "name": "ZenMaster_MC",
+        "level": 13,
+        "kills": 1370,
+        "wins": 187,
+        "kd": 1.31,
+        "time": "249h",
+        "losses": 1046,
+        "playtimeHours": 249
+      },
+      {
+        "name": "RoguePvP_Pro",
+        "level": 27,
+        "kills": 1664,
+        "wins": 237,
+        "kd": 4.89,
+        "time": "527h",
+        "losses": 340,
+        "playtimeHours": 527
+      },
+      {
+        "name": "IceBreaker_X",
+        "level": 32,
+        "kills": 838,
+        "wins": 371,
+        "kd": 1.04,
+        "time": "816h",
+        "losses": 806,
+        "playtimeHours": 816
+      }
+    ],
+    "lifesteal": [
+      {
+        "name": "VampireSlayer",
+        "level": 45,
+        "kills": 3214,
+        "wins": 512,
+        "kd": 6.28,
+        "time": "1,102h",
+        "losses": 512,
+        "playtimeHours": 1
+      },
+      {
+        "name": "HeartStealer_",
+        "level": 41,
+        "kills": 2897,
+        "wins": 478,
+        "kd": 6.01,
+        "time": "987h",
+        "losses": 482,
+        "playtimeHours": 987
+      },
+      {
+        "name": "BloodKnight",
+        "level": 38,
+        "kills": 2563,
+        "wins": 445,
+        "kd": 5.74,
+        "time": "876h",
+        "losses": 447,
+        "playtimeHours": 876
+      },
+      {
+        "name": "SoulReaper",
+        "level": 35,
+        "kills": 2234,
+        "wins": 412,
+        "kd": 5.48,
+        "time": "765h",
+        "losses": 408,
+        "playtimeHours": 765
+      },
+      {
+        "name": "LifeDrain_",
+        "level": 32,
+        "kills": 1898,
+        "wins": 378,
+        "kd": 5.22,
+        "time": "654h",
+        "losses": 364,
+        "playtimeHours": 654
+      },
+      {
+        "name": "HeistGod",
+        "level": 29,
+        "kills": 1567,
+        "wins": 345,
+        "kd": 4.98,
+        "time": "543h",
+        "losses": 315,
+        "playtimeHours": 543
+      },
+      {
+        "name": "DarkAura",
+        "level": 26,
+        "kills": 1245,
+        "wins": 312,
+        "kd": 4.75,
+        "time": "432h",
+        "losses": 262,
+        "playtimeHours": 432
+      },
+      {
+        "name": "LifestealPro",
+        "level": 23,
+        "kills": 987,
+        "wins": 278,
+        "kd": 4.52,
+        "time": "345h",
+        "losses": 218,
+        "playtimeHours": 345
+      },
+      {
+        "name": "HealthSteal_",
+        "level": 20,
+        "kills": 765,
+        "wins": 245,
+        "kd": 4.28,
+        "time": "267h",
+        "losses": 179,
+        "playtimeHours": 267
+      },
+      {
+        "name": "SiphonMaster",
+        "level": 17,
+        "kills": 543,
+        "wins": 212,
+        "kd": 4.05,
+        "time": "198h",
+        "losses": 134,
+        "playtimeHours": 198
+      },
+      {
+        "name": "HyperPvP_Pro",
+        "level": 32,
+        "kills": 529,
+        "wins": 88,
+        "kd": 2.2,
+        "time": "638h",
+        "losses": 240,
+        "playtimeHours": 638
+      },
+      {
+        "name": "EliteSniper_",
+        "level": 33,
+        "kills": 1409,
+        "wins": 338,
+        "kd": 1.35,
+        "time": "513h",
+        "losses": 1044,
+        "playtimeHours": 513
+      },
+      {
+        "name": "FrostByte_MC",
+        "level": 16,
+        "kills": 1347,
+        "wins": 280,
+        "kd": 2.78,
+        "time": "317h",
+        "losses": 485,
+        "playtimeHours": 317
+      },
+      {
+        "name": "ThunderBoltXx",
+        "level": 34,
+        "kills": 233,
+        "wins": 248,
+        "kd": 3.98,
+        "time": "368h",
+        "losses": 59,
+        "playtimeHours": 368
+      },
+      {
+        "name": "ApexHunter_YT",
+        "level": 29,
+        "kills": 759,
+        "wins": 251,
+        "kd": 4.25,
+        "time": "460h",
+        "losses": 179,
+        "playtimeHours": 460
+      },
+      {
+        "name": "OmegaGamer_99",
+        "level": 33,
+        "kills": 1567,
+        "wins": 394,
+        "kd": 3.83,
+        "time": "354h",
+        "losses": 409,
+        "playtimeHours": 354
+      },
+      {
+        "name": "QuantumPvP_",
+        "level": 31,
+        "kills": 259,
+        "wins": 197,
+        "kd": 4.5,
+        "time": "751h",
+        "losses": 58,
+        "playtimeHours": 751
+      },
+      {
+        "name": "ZenMaster_MC",
+        "level": 38,
+        "kills": 322,
+        "wins": 300,
+        "kd": 1.35,
+        "time": "541h",
+        "losses": 239,
+        "playtimeHours": 541
+      },
+      {
+        "name": "RoguePvP_Pro",
+        "level": 14,
+        "kills": 1679,
+        "wins": 424,
+        "kd": 2.95,
+        "time": "810h",
+        "losses": 569,
+        "playtimeHours": 810
+      },
+      {
+        "name": "IceBreaker_X",
+        "level": 36,
+        "kills": 1031,
+        "wins": 164,
+        "kd": 3.52,
+        "time": "700h",
+        "losses": 293,
+        "playtimeHours": 700
+      }
+    ],
+    "survival": [
+      {
+        "name": "BuilderMan_22",
+        "level": 50,
+        "kills": 412,
+        "wins": 0,
+        "kd": 2.18,
+        "time": "2,847h",
+        "losses": 189,
+        "playtimeHours": 2
+      },
+      {
+        "name": "FarmKing_99",
+        "level": 47,
+        "kills": 387,
+        "wins": 0,
+        "kd": 2.05,
+        "time": "2,654h",
+        "losses": 189,
+        "playtimeHours": 2
+      },
+      {
+        "name": "MinerPro_22",
+        "level": 44,
+        "kills": 356,
+        "wins": 0,
+        "kd": 1.92,
+        "time": "2,412h",
+        "losses": 185,
+        "playtimeHours": 2
+      },
+      {
+        "name": "RedstoneWiz",
+        "level": 41,
+        "kills": 325,
+        "wins": 0,
+        "kd": 1.78,
+        "time": "2,187h",
+        "losses": 183,
+        "playtimeHours": 2
+      },
+      {
+        "name": "TreePuncher",
+        "level": 38,
+        "kills": 298,
+        "wins": 0,
+        "kd": 1.65,
+        "time": "1,987h",
+        "losses": 181,
+        "playtimeHours": 1
+      },
+      {
+        "name": "CaveExplorer",
+        "level": 35,
+        "kills": 267,
+        "wins": 0,
+        "kd": 1.52,
+        "time": "1,765h",
+        "losses": 176,
+        "playtimeHours": 1
+      },
+      {
+        "name": "Hoarder_22",
+        "level": 32,
+        "kills": 236,
+        "wins": 0,
+        "kd": 1.38,
+        "time": "1,543h",
+        "losses": 171,
+        "playtimeHours": 1
+      },
+      {
+        "name": "Explorer_YT",
+        "level": 29,
+        "kills": 205,
+        "wins": 0,
+        "kd": 1.25,
+        "time": "1,324h",
+        "losses": 164,
+        "playtimeHours": 1
+      },
+      {
+        "name": "VillagerMain",
+        "level": 26,
+        "kills": 178,
+        "wins": 0,
+        "kd": 1.12,
+        "time": "1,112h",
+        "losses": 159,
+        "playtimeHours": 1
+      },
+      {
+        "name": "EnchantGod",
+        "level": 23,
+        "kills": 145,
+        "wins": 0,
+        "kd": 0.98,
+        "time": "987h",
+        "losses": 148,
+        "playtimeHours": 987
+      },
+      {
+        "name": "HyperPvP_Pro",
+        "level": 15,
+        "kills": 1042,
+        "wins": 58,
+        "kd": 3.39,
+        "time": "623h",
+        "losses": 307,
+        "playtimeHours": 623
+      },
+      {
+        "name": "EliteSniper_",
+        "level": 36,
+        "kills": 1013,
+        "wins": 68,
+        "kd": 4.21,
+        "time": "591h",
+        "losses": 241,
+        "playtimeHours": 591
+      },
+      {
+        "name": "FrostByte_MC",
+        "level": 37,
+        "kills": 983,
+        "wins": 345,
+        "kd": 1.35,
+        "time": "249h",
+        "losses": 728,
+        "playtimeHours": 249
+      },
+      {
+        "name": "ThunderBoltXx",
+        "level": 19,
+        "kills": 238,
+        "wins": 243,
+        "kd": 1.22,
+        "time": "323h",
+        "losses": 195,
+        "playtimeHours": 323
+      },
+      {
+        "name": "ApexHunter_YT",
+        "level": 27,
+        "kills": 1267,
+        "wins": 401,
+        "kd": 4.34,
+        "time": "905h",
+        "losses": 292,
+        "playtimeHours": 905
+      },
+      {
+        "name": "OmegaGamer_99",
+        "level": 37,
+        "kills": 1433,
+        "wins": 424,
+        "kd": 2.01,
+        "time": "485h",
+        "losses": 713,
+        "playtimeHours": 485
+      },
+      {
+        "name": "QuantumPvP_",
+        "level": 13,
+        "kills": 727,
+        "wins": 102,
+        "kd": 1.55,
+        "time": "253h",
+        "losses": 469,
+        "playtimeHours": 253
+      },
+      {
+        "name": "ZenMaster_MC",
+        "level": 28,
+        "kills": 1276,
+        "wins": 426,
+        "kd": 4.72,
+        "time": "599h",
+        "losses": 270,
+        "playtimeHours": 599
+      },
+      {
+        "name": "RoguePvP_Pro",
+        "level": 22,
+        "kills": 1378,
+        "wins": 164,
+        "kd": 4.45,
+        "time": "258h",
+        "losses": 310,
+        "playtimeHours": 258
+      },
+      {
+        "name": "IceBreaker_X",
+        "level": 33,
+        "kills": 554,
+        "wins": 380,
+        "kd": 2.67,
+        "time": "657h",
+        "losses": 207,
+        "playtimeHours": 657
+      }
+    ],
+    "duels": [
+      {
+        "name": "DuelMasterX",
+        "level": 38,
+        "kills": 2102,
+        "wins": 847,
+        "kd": 2.48,
+        "time": "876h",
+        "losses": 848,
+        "playtimeHours": 876
+      },
+      {
+        "name": "SwordSaint",
+        "level": 34,
+        "kills": 1876,
+        "wins": 712,
+        "kd": 2.63,
+        "time": "765h",
+        "losses": 713,
+        "playtimeHours": 765
+      },
+      {
+        "name": "PvPGod_22",
+        "level": 31,
+        "kills": 1654,
+        "wins": 634,
+        "kd": 2.61,
+        "time": "654h",
+        "losses": 634,
+        "playtimeHours": 654
+      },
+      {
+        "name": "CritMaster",
+        "level": 28,
+        "kills": 1432,
+        "wins": 556,
+        "kd": 2.57,
+        "time": "543h",
+        "losses": 557,
+        "playtimeHours": 543
+      },
+      {
+        "name": "RodPlayer_",
+        "level": 25,
+        "kills": 1210,
+        "wins": 478,
+        "kd": 2.53,
+        "time": "432h",
+        "losses": 478,
+        "playtimeHours": 432
+      },
+      {
+        "name": "ComboGod_99",
+        "level": 22,
+        "kills": 998,
+        "wins": 401,
+        "kd": 2.49,
+        "time": "345h",
+        "losses": 401,
+        "playtimeHours": 345
+      },
+      {
+        "name": "StrafeKing",
+        "level": 19,
+        "kills": 812,
+        "wins": 334,
+        "kd": 2.43,
+        "time": "278h",
+        "losses": 334,
+        "playtimeHours": 278
+      },
+      {
+        "name": "WTapMaster",
+        "level": 16,
+        "kills": 654,
+        "wins": 267,
+        "kd": 2.45,
+        "time": "212h",
+        "losses": 267,
+        "playtimeHours": 212
+      },
+      {
+        "name": "HitboxHero",
+        "level": 13,
+        "kills": 498,
+        "wins": 201,
+        "kd": 2.48,
+        "time": "156h",
+        "losses": 201,
+        "playtimeHours": 156
+      },
+      {
+        "name": "DuelNoob",
+        "level": 10,
+        "kills": 345,
+        "wins": 145,
+        "kd": 2.38,
+        "time": "112h",
+        "losses": 145,
+        "playtimeHours": 112
+      },
+      {
+        "name": "HyperPvP_Pro",
+        "level": 36,
+        "kills": 1578,
+        "wins": 140,
+        "kd": 2.89,
+        "time": "989h",
+        "losses": 546,
+        "playtimeHours": 989
+      },
+      {
+        "name": "EliteSniper_",
+        "level": 28,
+        "kills": 1218,
+        "wins": 187,
+        "kd": 2.52,
+        "time": "545h",
+        "losses": 483,
+        "playtimeHours": 545
+      },
+      {
+        "name": "FrostByte_MC",
+        "level": 27,
+        "kills": 307,
+        "wins": 352,
+        "kd": 1.49,
+        "time": "418h",
+        "losses": 206,
+        "playtimeHours": 418
+      },
+      {
+        "name": "ThunderBoltXx",
+        "level": 20,
+        "kills": 1695,
+        "wins": 138,
+        "kd": 1.19,
+        "time": "313h",
+        "losses": 1424,
+        "playtimeHours": 313
+      },
+      {
+        "name": "ApexHunter_YT",
+        "level": 23,
+        "kills": 1574,
+        "wins": 291,
+        "kd": 2.08,
+        "time": "772h",
+        "losses": 757,
+        "playtimeHours": 772
+      },
+      {
+        "name": "OmegaGamer_99",
+        "level": 18,
+        "kills": 822,
+        "wins": 149,
+        "kd": 2.49,
+        "time": "403h",
+        "losses": 330,
+        "playtimeHours": 403
+      },
+      {
+        "name": "QuantumPvP_",
+        "level": 16,
+        "kills": 764,
+        "wins": 237,
+        "kd": 1.56,
+        "time": "687h",
+        "losses": 490,
+        "playtimeHours": 687
+      },
+      {
+        "name": "ZenMaster_MC",
+        "level": 19,
+        "kills": 324,
+        "wins": 68,
+        "kd": 4.73,
+        "time": "881h",
+        "losses": 68,
+        "playtimeHours": 881
+      },
+      {
+        "name": "RoguePvP_Pro",
+        "level": 23,
+        "kills": 205,
+        "wins": 126,
+        "kd": 4.8,
+        "time": "513h",
+        "losses": 43,
+        "playtimeHours": 513
+      },
+      {
+        "name": "IceBreaker_X",
+        "level": 33,
+        "kills": 572,
+        "wins": 295,
+        "kd": 1.98,
+        "time": "689h",
+        "losses": 289,
+        "playtimeHours": 689
+      }
+    ],
+    "tntrun": [
+      {
+        "name": "VoidWalker99",
+        "level": 35,
+        "kills": 2847,
+        "wins": 623,
+        "kd": 4.57,
+        "time": "654h",
+        "losses": 623,
+        "playtimeHours": 654
+      },
+      {
+        "name": "TNTWizard",
+        "level": 32,
+        "kills": 2563,
+        "wins": 556,
+        "kd": 4.61,
+        "time": "589h",
+        "losses": 556,
+        "playtimeHours": 589
+      },
+      {
+        "name": "BlockRunner_",
+        "level": 29,
+        "kills": 2287,
+        "wins": 489,
+        "kd": 4.68,
+        "time": "512h",
+        "losses": 489,
+        "playtimeHours": 512
+      },
+      {
+        "name": "FloorIsLava",
+        "level": 26,
+        "kills": 2012,
+        "wins": 423,
+        "kd": 4.76,
+        "time": "445h",
+        "losses": 423,
+        "playtimeHours": 445
+      },
+      {
+        "name": "ParkourGod",
+        "level": 23,
+        "kills": 1745,
+        "wins": 367,
+        "kd": 4.75,
+        "time": "378h",
+        "losses": 367,
+        "playtimeHours": 378
+      },
+      {
+        "name": "SprintKing",
+        "level": 20,
+        "kills": 1489,
+        "wins": 312,
+        "kd": 4.77,
+        "time": "312h",
+        "losses": 312,
+        "playtimeHours": 312
+      },
+      {
+        "name": "VoidDiver",
+        "level": 17,
+        "kills": 1234,
+        "wins": 256,
+        "kd": 4.82,
+        "time": "267h",
+        "losses": 256,
+        "playtimeHours": 267
+      },
+      {
+        "name": "JumpMaster",
+        "level": 14,
+        "kills": 987,
+        "wins": 201,
+        "kd": 4.91,
+        "time": "212h",
+        "losses": 201,
+        "playtimeHours": 212
+      },
+      {
+        "name": "GapFinder",
+        "level": 11,
+        "kills": 743,
+        "wins": 156,
+        "kd": 4.76,
+        "time": "156h",
+        "losses": 156,
+        "playtimeHours": 156
+      },
+      {
+        "name": "LastStand_",
+        "level": 8,
+        "kills": 512,
+        "wins": 112,
+        "kd": 4.57,
+        "time": "112h",
+        "losses": 112,
+        "playtimeHours": 112
+      },
+      {
+        "name": "HyperPvP_Pro",
+        "level": 31,
+        "kills": 2085,
+        "wins": 246,
+        "kd": 4.11,
+        "time": "434h",
+        "losses": 507,
+        "playtimeHours": 434
+      },
+      {
+        "name": "EliteSniper_",
+        "level": 20,
+        "kills": 839,
+        "wins": 60,
+        "kd": 1.88,
+        "time": "734h",
+        "losses": 446,
+        "playtimeHours": 734
+      },
+      {
+        "name": "FrostByte_MC",
+        "level": 18,
+        "kills": 328,
+        "wins": 228,
+        "kd": 1.4,
+        "time": "551h",
+        "losses": 234,
+        "playtimeHours": 551
+      },
+      {
+        "name": "ThunderBoltXx",
+        "level": 33,
+        "kills": 1870,
+        "wins": 171,
+        "kd": 3.49,
+        "time": "729h",
+        "losses": 536,
+        "playtimeHours": 729
+      },
+      {
+        "name": "ApexHunter_YT",
+        "level": 23,
+        "kills": 1919,
+        "wins": 41,
+        "kd": 1.34,
+        "time": "479h",
+        "losses": 1432,
+        "playtimeHours": 479
+      },
+      {
+        "name": "OmegaGamer_99",
+        "level": 27,
+        "kills": 1833,
+        "wins": 36,
+        "kd": 1.96,
+        "time": "469h",
+        "losses": 935,
+        "playtimeHours": 469
+      },
+      {
+        "name": "QuantumPvP_",
+        "level": 10,
+        "kills": 1214,
+        "wins": 273,
+        "kd": 1.96,
+        "time": "656h",
+        "losses": 619,
+        "playtimeHours": 656
+      },
+      {
+        "name": "ZenMaster_MC",
+        "level": 34,
+        "kills": 1801,
+        "wins": 68,
+        "kd": 2.74,
+        "time": "293h",
+        "losses": 657,
+        "playtimeHours": 293
+      },
+      {
+        "name": "RoguePvP_Pro",
+        "level": 16,
+        "kills": 1403,
+        "wins": 377,
+        "kd": 1.1,
+        "time": "368h",
+        "losses": 1275,
+        "playtimeHours": 368
+      },
+      {
+        "name": "IceBreaker_X",
+        "level": 20,
+        "kills": 987,
+        "wins": 264,
+        "kd": 2.19,
+        "time": "669h",
+        "losses": 451,
+        "playtimeHours": 669
+      }
+    ],
+    "tnttag": [
+      {
+        "name": "FuseMaster_99",
+        "level": 33,
+        "kills": 1987,
+        "wins": 712,
+        "kd": 2.79,
+        "time": "598h",
+        "losses": 712,
+        "playtimeHours": 598
+      },
+      {
+        "name": "BombSquad",
+        "level": 30,
+        "kills": 1765,
+        "wins": 634,
+        "kd": 2.78,
+        "time": "534h",
+        "losses": 635,
+        "playtimeHours": 534
+      },
+      {
+        "name": "TagPro_X",
+        "level": 27,
+        "kills": 1543,
+        "wins": 556,
+        "kd": 2.77,
+        "time": "467h",
+        "losses": 557,
+        "playtimeHours": 467
+      },
+      {
+        "name": "HotPotato",
+        "level": 24,
+        "kills": 1321,
+        "wins": 478,
+        "kd": 2.76,
+        "time": "401h",
+        "losses": 479,
+        "playtimeHours": 401
+      },
+      {
+        "name": "TimerGod_",
+        "level": 21,
+        "kills": 1109,
+        "wins": 401,
+        "kd": 2.77,
+        "time": "345h",
+        "losses": 400,
+        "playtimeHours": 345
+      },
+      {
+        "name": "FuseJumper",
+        "level": 18,
+        "kills": 898,
+        "wins": 334,
+        "kd": 2.69,
+        "time": "289h",
+        "losses": 334,
+        "playtimeHours": 289
+      },
+      {
+        "name": "TagEvader",
+        "level": 15,
+        "kills": 712,
+        "wins": 267,
+        "kd": 2.67,
+        "time": "234h",
+        "losses": 267,
+        "playtimeHours": 234
+      },
+      {
+        "name": "CornerKing",
+        "level": 12,
+        "kills": 543,
+        "wins": 201,
+        "kd": 2.7,
+        "time": "187h",
+        "losses": 201,
+        "playtimeHours": 187
+      },
+      {
+        "name": "LastTag_22",
+        "level": 9,
+        "kills": 387,
+        "wins": 145,
+        "kd": 2.67,
+        "time": "145h",
+        "losses": 145,
+        "playtimeHours": 145
+      },
+      {
+        "name": "Survivor_X",
+        "level": 6,
+        "kills": 245,
+        "wins": 98,
+        "kd": 2.5,
+        "time": "105h",
+        "losses": 98,
+        "playtimeHours": 105
+      },
+      {
+        "name": "HyperPvP_Pro",
+        "level": 15,
+        "kills": 506,
+        "wins": 259,
+        "kd": 1.25,
+        "time": "845h",
+        "losses": 405,
+        "playtimeHours": 845
+      },
+      {
+        "name": "EliteSniper_",
+        "level": 12,
+        "kills": 1960,
+        "wins": 266,
+        "kd": 2.97,
+        "time": "582h",
+        "losses": 660,
+        "playtimeHours": 582
+      },
+      {
+        "name": "FrostByte_MC",
+        "level": 10,
+        "kills": 967,
+        "wins": 83,
+        "kd": 3.51,
+        "time": "867h",
+        "losses": 275,
+        "playtimeHours": 867
+      },
+      {
+        "name": "ThunderBoltXx",
+        "level": 35,
+        "kills": 1254,
+        "wins": 405,
+        "kd": 3.75,
+        "time": "815h",
+        "losses": 334,
+        "playtimeHours": 815
+      },
+      {
+        "name": "ApexHunter_YT",
+        "level": 34,
+        "kills": 1781,
+        "wins": 232,
+        "kd": 2.97,
+        "time": "505h",
+        "losses": 600,
+        "playtimeHours": 505
+      },
+      {
+        "name": "OmegaGamer_99",
+        "level": 21,
+        "kills": 502,
+        "wins": 108,
+        "kd": 2.45,
+        "time": "285h",
+        "losses": 205,
+        "playtimeHours": 285
+      },
+      {
+        "name": "QuantumPvP_",
+        "level": 17,
+        "kills": 1721,
+        "wins": 270,
+        "kd": 3.03,
+        "time": "436h",
+        "losses": 568,
+        "playtimeHours": 436
+      },
+      {
+        "name": "ZenMaster_MC",
+        "level": 11,
+        "kills": 381,
+        "wins": 403,
+        "kd": 4.09,
+        "time": "695h",
+        "losses": 93,
+        "playtimeHours": 695
+      },
+      {
+        "name": "RoguePvP_Pro",
+        "level": 27,
+        "kills": 1773,
+        "wins": 211,
+        "kd": 4.51,
+        "time": "485h",
+        "losses": 393,
+        "playtimeHours": 485
+      },
+      {
+        "name": "IceBreaker_X",
+        "level": 31,
+        "kills": 2042,
+        "wins": 264,
+        "kd": 1.87,
+        "time": "559h",
+        "losses": 1092,
+        "playtimeHours": 559
+      }
+    ],
+    "murder-mystery": [
+      {
+        "name": "Sherlock_YT",
+        "level": 36,
+        "kills": 2156,
+        "wins": 567,
+        "kd": 3.8,
+        "time": "712h",
+        "losses": 567,
+        "playtimeHours": 712
+      },
+      {
+        "name": "Detective99",
+        "level": 33,
+        "kills": 1923,
+        "wins": 498,
+        "kd": 3.86,
+        "time": "634h",
+        "losses": 498,
+        "playtimeHours": 634
+      },
+      {
+        "name": "MurderGod_",
+        "level": 30,
+        "kills": 1687,
+        "wins": 434,
+        "kd": 3.89,
+        "time": "556h",
+        "losses": 434,
+        "playtimeHours": 556
+      },
+      {
+        "name": "Innocent_22",
+        "level": 27,
+        "kills": 1454,
+        "wins": 378,
+        "kd": 3.85,
+        "time": "478h",
+        "losses": 378,
+        "playtimeHours": 478
+      },
+      {
+        "name": "GoldCollector",
+        "level": 24,
+        "kills": 1221,
+        "wins": 312,
+        "kd": 3.91,
+        "time": "401h",
+        "losses": 312,
+        "playtimeHours": 401
+      },
+      {
+        "name": "BlendMaster",
+        "level": 21,
+        "kills": 998,
+        "wins": 256,
+        "kd": 3.9,
+        "time": "334h",
+        "losses": 256,
+        "playtimeHours": 334
+      },
+      {
+        "name": "SwordInnocent",
+        "level": 18,
+        "kills": 812,
+        "wins": 209,
+        "kd": 3.89,
+        "time": "278h",
+        "losses": 209,
+        "playtimeHours": 278
+      },
+      {
+        "name": "ShadowBlade",
+        "level": 15,
+        "kills": 634,
+        "wins": 167,
+        "kd": 3.8,
+        "time": "223h",
+        "losses": 167,
+        "playtimeHours": 223
+      },
+      {
+        "name": "TruthSeeker",
+        "level": 12,
+        "kills": 465,
+        "wins": 123,
+        "kd": 3.78,
+        "time": "178h",
+        "losses": 123,
+        "playtimeHours": 178
+      },
+      {
+        "name": "ClueHunter",
+        "level": 9,
+        "kills": 312,
+        "wins": 87,
+        "kd": 3.59,
+        "time": "134h",
+        "losses": 87,
+        "playtimeHours": 134
+      },
+      {
+        "name": "HyperPvP_Pro",
+        "level": 22,
+        "kills": 238,
+        "wins": 391,
+        "kd": 2.57,
+        "time": "387h",
+        "losses": 93,
+        "playtimeHours": 387
+      },
+      {
+        "name": "EliteSniper_",
+        "level": 39,
+        "kills": 1248,
+        "wins": 148,
+        "kd": 2.91,
+        "time": "771h",
+        "losses": 429,
+        "playtimeHours": 771
+      },
+      {
+        "name": "FrostByte_MC",
+        "level": 37,
+        "kills": 420,
+        "wins": 76,
+        "kd": 4.74,
+        "time": "374h",
+        "losses": 89,
+        "playtimeHours": 374
+      },
+      {
+        "name": "ThunderBoltXx",
+        "level": 18,
+        "kills": 513,
+        "wins": 288,
+        "kd": 2.17,
+        "time": "943h",
+        "losses": 236,
+        "playtimeHours": 943
+      },
+      {
+        "name": "ApexHunter_YT",
+        "level": 18,
+        "kills": 943,
+        "wins": 226,
+        "kd": 4.12,
+        "time": "697h",
+        "losses": 229,
+        "playtimeHours": 697
+      },
+      {
+        "name": "OmegaGamer_99",
+        "level": 31,
+        "kills": 639,
+        "wins": 314,
+        "kd": 4.49,
+        "time": "204h",
+        "losses": 142,
+        "playtimeHours": 204
+      },
+      {
+        "name": "QuantumPvP_",
+        "level": 38,
+        "kills": 1790,
+        "wins": 224,
+        "kd": 1.4,
+        "time": "753h",
+        "losses": 1279,
+        "playtimeHours": 753
+      },
+      {
+        "name": "ZenMaster_MC",
+        "level": 24,
+        "kills": 795,
+        "wins": 237,
+        "kd": 1.05,
+        "time": "972h",
+        "losses": 757,
+        "playtimeHours": 972
+      },
+      {
+        "name": "RoguePvP_Pro",
+        "level": 37,
+        "kills": 1255,
+        "wins": 299,
+        "kd": 2.06,
+        "time": "890h",
+        "losses": 609,
+        "playtimeHours": 890
+      },
+      {
+        "name": "IceBreaker_X",
+        "level": 31,
+        "kills": 1315,
+        "wins": 348,
+        "kd": 3.53,
+        "time": "381h",
+        "losses": 373,
+        "playtimeHours": 381
+      }
+    ]
+  },
+  "plugins": [
+    {
+      "id": "modernrtp",
+      "name": "ModernRtp",
+      "image": "/img/plugins/modernrtp.webp",
+      "icon": "🧭",
+      "tagline": "Instant, zero-TPS-impact random teleport for Paper 1.21+",
+      "category": "Utility",
+      "price": 200,
+      "mcVersions": "1.21.x",
+      "javaVersion": "Java 21+",
+      "version": "1.0.0",
+      "delivery": "Instant jar delivery after payment",
+      "popular": true,
+      "about": "ModernRtp is a next-generation random teleport plugin built for Paper, Purpur and Leaf 1.21+. All chunk searching runs on JDK 21 virtual threads, so /rtp never touches your tick thread — TPS stays at 20 even when players spam it. Safe spots are pre-found into a background pool, so teleports are instant. Players get a warmup countdown with sounds, move-to-cancel protection, and per-world cooldowns that survive restarts. It never drops anyone in water, lava, cactus, fire or oceans, and automatically clamps the radius inside your world border.",
+      "features": [
+        "Instant teleports from a pre-filled safe-spot pool — no waiting",
+        "Zero TPS impact — searches run on JDK 21 virtual threads",
+        "Configurable warmup countdown with sounds and move-to-cancel",
+        "Per-player, per-world cooldowns, persisted across restarts",
+        "Never lands in water, lava, cactus, fire, powder snow or oceans",
+        "World-border aware — radius auto-clamps inside the border",
+        "Per-world radius, center and Y bounds with spawn-centering",
+        "Post-teleport blindness + on-screen coordinates reveal",
+        "MiniMessage formatting and configurable sounds for every message",
+        "Zero dependencies — standalone drop-in jar, no database"
+      ],
+      "commands": [
+        {
+          "cmd": "/rtp",
+          "desc": "Random teleport in your current world"
+        },
+        {
+          "cmd": "/rtp <world>",
+          "desc": "Teleport inside a specific enabled world"
+        },
+        {
+          "cmd": "/rtp wild",
+          "desc": "Alias of /rtp"
+        },
+        {
+          "cmd": "/rtp reload",
+          "desc": "Reload config and refill the spot pool (admin)"
+        }
+      ],
+      "permissions": [
+        {
+          "node": "modernrtp.use",
+          "desc": "Use /rtp — default for everyone"
+        },
+        {
+          "node": "modernrtp.bypass",
+          "desc": "Bypass teleport cooldowns — default op"
+        },
+        {
+          "node": "modernrtp.admin",
+          "desc": "Access /rtp reload — default op"
+        }
+      ],
+      "specs": {
+        "Server software": "Paper / Purpur / Leaf 1.21+",
+        "Java": "JDK 21 or newer",
+        "Dependencies": "None — standalone",
+        "Database": "None — flat-file cooldowns",
+        "Updates": "Quick Patch Updates In Few Time",
+        "Support": "Discord setup help"
+      }
+    }
+  ]
+}

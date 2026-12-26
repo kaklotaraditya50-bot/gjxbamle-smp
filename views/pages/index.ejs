@@ -1,0 +1,285 @@
+<%- include('../partials/head') %>
+<%
+  const totalPlayers = data.games.reduce(function (sum, g) { return sum + (Number(g.players) || 0); }, 0);
+  const topPlayer = data.leaderboard.overall[0];
+  const featuredPlugin = (data.plugins || [])[0];
+  const announcements = data.announcements || [];
+  const hasAnnouncements = announcements.length > 0;
+  function optIcon(game) {
+    if (!game.icon || game.icon.charAt(0) !== '/') return null;
+    return '/img/opt/' + game.icon.split('/').pop().replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9-]/g, '-') + '-160.webp';
+  }
+  function optBanner(game) {
+    if (!game.banner) return null;
+    return '/img/opt/' + game.banner.split('/').pop().replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9-]/g, '-') + '-1080.webp';
+  }
+  const heroSlides = [];
+  const skywars = data.games.find(function (g) { return g.id === 'skywars'; });
+  const bedwars = data.games.find(function (g) { return g.id === 'bedwars'; });
+  if (skywars && optBanner(skywars)) heroSlides.push({ game: skywars, image: optBanner(skywars) });
+  if (bedwars && optBanner(bedwars)) heroSlides.push({ game: bedwars, image: optBanner(bedwars) });
+%>
+
+<section class="play-hero reveal" aria-label="Featured">
+  <div class="play-hero__wrap<%= hasAnnouncements ? ' has-announcements' : '' %>">
+    <div class="play-hero__viewport">
+      <div class="play-hero__track" id="heroTrack">
+        <article class="play-hero__slide">
+          <img class="play-hero__bg" src="/img/opt/logo-1400.webp" width="1400" height="788" alt="The GJ SMP world at golden hour" fetchpriority="high">
+          <span class="play-hero__scrim" aria-hidden="true"></span>
+          <div class="play-hero__facts glass" data-lg="1.6" aria-label="Server at a glance">
+            <span><b><%= data.games.length %></b><small>Modes</small></span>
+            <span><b><%= data.worlds.length %></b><small>Worlds</small></span>
+            <span><b><%= totalPlayers %></b><small>Players</small></span>
+          </div>
+          <div class="play-hero__content">
+            <span class="play-kicker" data-lg="1.2"><span class="status-dot" aria-hidden="true"></span> Live · Java &amp; Bedrock</span>
+            <h1>A world worth <em>logging in</em> for.</h1>
+            <p>Ten game modes, one persistent world. Pick a mode and jump in.</p>
+            <div class="play-hero__actions">
+              <button class="btn btn--primary btn--lg js-copy-ip" type="button" data-copy="<%= data.server.ip %>">
+                <svg aria-hidden="true"><use href="#i-play"/></svg>
+                Play now
+                <span class="btn__ip"><%= data.server.ip %></span>
+              </button>
+              <a href="#game-modes" class="btn btn--glass btn--lg" data-lg="1.6">Browse games</a>
+            </div>
+          </div>
+        </article>
+
+        <% heroSlides.forEach(function (slide, i) { %>
+        <article class="play-hero__slide">
+          <img class="play-hero__bg" src="<%= slide.image %>" width="1080" height="705" alt="" loading="lazy">
+          <span class="play-hero__scrim" aria-hidden="true"></span>
+          <div class="play-hero__content">
+            <span class="play-kicker">Featured game</span>
+            <h2><%= slide.game.name %></h2>
+            <p><%= slide.game.tagline %></p>
+            <div class="play-hero__actions">
+              <a href="/minigames/<%= slide.game.id %>" class="btn btn--primary btn--lg">
+                Play <%= slide.game.name %>
+                <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+              <span class="play-hero__players"><b><%= slide.game.players %></b> playing now</span>
+            </div>
+          </div>
+        </article>
+        <% }); %>
+      </div>
+    </div>
+
+    <% if (hasAnnouncements) { %>
+    <div class="play-hero__announce glass reveal" data-lg="1.4">
+      <div class="play-hero__announce__head">
+        <h2>Announcements <span class="chip chip--blue"><%= announcements.length %></span></h2>
+      </div>
+      <div class="play-hero__announce__list">
+        <% announcements.forEach(function (a) { %>
+        <article class="play-hero__announce__item glass--soft reveal">
+          <% if (a.image) { %><img src="<%= a.image %>" alt="" class="play-hero__announce__img" loading="lazy"><% } %>
+          <div class="play-hero__announce__body">
+            <span class="play-hero__announce__title"><%= a.title %></span>
+            <p><%= a.body %></p>
+            <% if (a.createdAt) { %><span class="play-hero__announce__meta"><%= new Date(a.createdAt).toLocaleDateString() %></span><% } %>
+          </div>
+        </article>
+        <% }); %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+  <div class="play-hero__dots" role="tablist" aria-label="Featured slides">
+    <button class="play-hero__dot is-active" type="button" role="tab" aria-selected="true" aria-label="Show slide 1"></button>
+    <% heroSlides.forEach(function (_, i) { %>
+    <button class="play-hero__dot" type="button" role="tab" aria-selected="false" aria-label="Show slide <%= i + 2 %>"></button>
+    <% }); %>
+  </div>
+</section>
+
+<nav class="play-chips" aria-label="Browse sections">
+  <a class="play-chip is-active" href="#game-modes">All</a>
+  <a class="play-chip" href="#game-modes">Games</a>
+  <a class="play-chip" href="#ranks">Ranks</a>
+  <a class="play-chip" href="#plugins">Plugins</a>
+  <a class="play-chip" href="#snapshot">Stats</a>
+  <a class="play-chip" href="#join">Join</a>
+</nav>
+
+<section class="play-section" id="game-modes">
+  <div class="play-section__head">
+    <div>
+      <h2>Top game modes</h2>
+      <p>Ten worlds, one login. Something for every mood.</p>
+    </div>
+    <a class="link-arrow" href="/#game-modes">See all <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+
+  <div class="play-row" data-row>
+    <% data.games.forEach(function (g, i) { var banner = optBanner(g); var icon = optIcon(g); %>
+    <a href="/minigames/<%= g.id %>" class="play-card glass reveal" style="--reveal-delay:<%= (i % 5) * 45 %>ms" data-lg="0.9">
+      <span class="play-card__art" style="--game:<%= g.color %>">
+        <% if (banner) { %>
+        <img src="<%= banner %>" alt="" loading="lazy" width="1080" height="705">
+        <% } else if (icon) { %>
+        <img class="play-card__art-icon" src="<%= icon %>" alt="" loading="lazy" width="160" height="160">
+        <% } else { %>
+        <span class="play-card__emoji" aria-hidden="true"><%= g.icon %></span>
+        <% } %>
+        <span class="play-card__scrim" aria-hidden="true"></span>
+        <span class="play-card__players"><span class="status-dot" aria-hidden="true"></span><%= g.players %> playing</span>
+      </span>
+      <span class="play-card__body">
+        <span class="play-card__icon">
+          <% if (icon) { %><img src="<%= icon %>" alt="" loading="lazy" width="160" height="160"><% } else { %><span aria-hidden="true"><%= g.icon %></span><% } %>
+        </span>
+        <span class="play-card__copy">
+          <span class="play-card__name"><%= g.name %></span>
+          <span class="play-card__meta"><%= g.tagline %></span>
+        </span>
+        <span class="play-card__cta" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+      </span>
+    </a>
+    <% }); %>
+  </div>
+</section>
+
+<section class="play-section" id="ranks">
+  <div class="play-section__head">
+    <div>
+      <h2>Ranks &amp; perks</h2>
+      <p>One-time upgrades that keep the worlds online.</p>
+    </div>
+    <a class="link-arrow" href="/ranks">See all <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+
+  <div class="play-row play-row--wide" data-row>
+    <% data.ranks.forEach(function (r, i) { %>
+    <a href="/ranks" class="perk-card glass reveal" style="--reveal-delay:<%= i * 50 %>ms" data-lg="1">
+      <span class="perk-card__top">
+        <span class="perk-card__badge"><%= r.name.charAt(0) %><%= r.name.indexOf('+') !== -1 ? '+' : '' %></span>
+        <% if (r.featured) { %><span class="chip chip--blue">Popular</span><% } %>
+      </span>
+      <span class="perk-card__name"><%= r.name %></span>
+      <span class="perk-card__perks">
+        <% r.perks.slice(0, 3).forEach(function (perk) { %><span><%= perk %></span><% }); %>
+      </span>
+      <span class="perk-card__foot">
+        <span class="perk-card__price">$<%= r.price.toFixed(2) %></span>
+        <span class="perk-card__cta" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+      </span>
+    </a>
+    <% }); %>
+  </div>
+</section>
+
+<section class="play-section" id="currency-ranks">
+  <div class="play-section__head">
+    <div>
+      <h2>Currency Ranks</h2>
+      <p>Purchase special ranks using in-game currencies.</p>
+    </div>
+    <a class="link-arrow" href="/ranks">See all <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+
+  <div class="play-row play-row--wide" data-row>
+    <% data.currencyRanks.forEach(function (r, i) { %>
+    <a href="/ranks" class="perk-card glass reveal" style="--reveal-delay:<%= (i + 7) * 50 %>ms" data-lg="1">
+      <span class="perk-card__top">
+        <span class="perk-card__badge"><%= r.name.charAt(0) %></span>
+      </span>
+      <span class="perk-card__name"><%= r.name %></span>
+      <span class="perk-card__perks">
+        <% r.perks.slice(0, 3).forEach(function (perk) { %><span><%= perk %></span><% }); %>
+      </span>
+      <span class="perk-card__foot">
+        <span class="perk-card__price"><%= r.price.toLocaleString('en-IN') %></span>
+        <span class="perk-card__cta" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+      </span>
+    </a>
+    <% }); %>
+  </div>
+
+  <div style="text-align:center;margin-top:24px"><%- include('../partials/join-discord') %> <a href="/ranks" class="btn btn--glass">&#9733; More Ranks &amp; Perks</a></div>
+</section>
+
+<section class="play-section" id="store-preview">
+  <div class="play-section__head">
+    <div>
+      <h2>Store Preview</h2>
+      <p>Browse ranks, crates, and perks at our official store.</p>
+    </div>
+    <a class="link-arrow" href="https://ogbaazigar-store.vercel.app/" target="_blank" rel="noopener">Visit Store <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+
+  <div class="play-row play-row--wide" data-row>
+    <a href="https://ogbaazigar-store.vercel.app/" class="store-preview-card glass reveal" data-lg="1" target="_blank" rel="noopener">
+      <span class="store-preview__media">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="store-preview__icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="store-preview__badge">ogbaazigar-store.vercel.app</span>
+      </span>
+      <span class="store-preview__body">
+        <span class="store-preview__cat">Official Store</span>
+        <span class="store-preview__name">OG Baazigar Store</span>
+        <span class="store-preview__tag">Ranks · Crates · Perks · Gift Cards</span>
+        <span class="store-preview__foot">
+          <span class="store-preview__cta">Open store <svg><use href="#i-arrow"/></svg></span>
+        </span>
+      </span>
+    </a>
+  </div>
+</section>
+
+
+<section class="play-section" id="snapshot">
+  <div class="play-section__head">
+    <div>
+      <h2>Server snapshot</h2>
+      <p>Live numbers from the worlds.</p>
+    </div>
+    <a class="link-arrow" href="/stats">Full stats <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+
+  <div class="snap-grid">
+    <a href="/stats" class="snap-card glass reveal" data-lg="0.8">
+      <span class="snap-card__icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+      <span class="snap-card__value"><%= totalPlayers %></span>
+      <span class="snap-card__label">Players in worlds</span>
+    </a>
+    <a href="/stats" class="snap-card glass reveal" style="--reveal-delay:60ms" data-lg="0.8">
+      <span class="snap-card__icon"><svg aria-hidden="true"><use href="#i-stats"/></svg></span>
+      <span class="snap-card__value"><%= data.status.tps %><small>TPS</small></span>
+      <span class="snap-card__label">Ticks per second</span>
+    </a>
+    <a href="/stats" class="snap-card glass reveal" style="--reveal-delay:120ms" data-lg="0.8">
+      <span class="snap-card__icon"><svg aria-hidden="true"><use href="#i-games"/></svg></span>
+      <span class="snap-card__value"><%= data.worlds.length %><small>worlds</small></span>
+      <span class="snap-card__label">Survival, PvP &amp; party</span>
+    </a>
+    <a href="/stats" class="snap-card glass reveal" style="--reveal-delay:180ms" data-lg="0.8">
+      <span class="snap-card__icon"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span>
+      <span class="snap-card__value"><%= topPlayer ? topPlayer.name : '—' %></span>
+      <span class="snap-card__label">Top overall player</span>
+    </a>
+  </div>
+</section>
+
+<section class="play-section" id="join">
+  <div class="cta-band glass reveal" data-lg="1.2">
+    <div class="cta-band__inner">
+      <div>
+        <p class="play-kicker">Ready when you are</p>
+        <h2>Your next world is one click away.</h2>
+        <p>Copy the IP, launch Minecraft, and pick a mode. Java and Bedrock share the same server.</p>
+      </div>
+      <div class="cta-band__actions">
+        <button class="ip-button js-copy-ip" type="button" data-copy="<%= data.server.ip %>">
+          <%= data.server.ip %>
+          <span class="ip-button__copy" aria-hidden="true"><svg><use href="#i-copy"/></svg></span>
+        </button>
+        <a href="/stats" class="btn btn--glass">Server status</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

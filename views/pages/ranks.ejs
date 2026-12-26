@@ -1,0 +1,77 @@
+<%- include('../partials/head') %>
+
+<section class="section section--tight" style="padding-top:calc(var(--nav-h) + 20px)">
+  <div class="container">
+    <div class="store-hero glass reveal" data-lg>
+      <span class="store-hero__badge"><span class="status-dot" aria-hidden="true"></span> Store opening soon</span>
+      <h1>Ranks that keep<br>
+      the worlds <em>online</em>.</h1>
+      <p>Four tiers, one-time pricing, zero subscriptions. Each rank is built to add convenience and personality without changing how the game is played. The checkout is being finished &mdash; here is the full lineup.</p>
+      <div class="store-hero__actions">
+        <a href="#lineup" class="btn btn--primary">See the lineup
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="/votes" class="btn btn--ghost">Earn rewards for free</a>
+        <span class="store-note"><span class="status-dot" aria-hidden="true"></span> No payment is taken today</span>
+      </div>
+    </div>
+
+    <div class="section-head" id="lineup" style="margin-top:clamp(40px,6vw,64px)">
+      <div class="section-head__copy">
+        <p class="eyebrow">The lineup</p>
+        <h2 class="section-title reveal">Choose your <em>tier</em></h2>
+      </div>
+      <p class="section-lede reveal" style="--reveal-delay:80ms">Perks stack upward. Every tier includes everything below it, plus a little more.</p>
+    </div>
+
+    <div class="rank-cards">
+      <% data.ranks.forEach(function (r, i) { %>
+      <div class="rank-card glass reveal <%= r.featured ? 'rank-card--featured' : '' %>" style="--reveal-delay:<%= i * 70 %>ms" data-lg>
+        <span class="rank-card__label"><%= r.featured ? 'Most popular' : 'Rank ' + (i + 1) %></span>
+        <h3><%= r.name %></h3>
+        <div class="rank-card__price">$<%= r.price.toFixed(2) %> <span>one-time</span></div>
+        <ul>
+          <% r.perks.forEach(function (perk) { %><li><%= perk %></li><% }); %>
+        </ul>
+        <span class="rank-card__cta"><%= r.featured ? 'Reserve this tier' : 'Coming soon' %> <span>&middot; checkout soon</span></span>
+      </div>
+      <% }); %>
+    </div>
+
+    <div class="grid-3" style="margin-top:14px">
+      <div class="panel glass reveal" data-lg>
+        <span class="chip chip--blue" style="margin-bottom:12px">One-time</span>
+        <h3 style="font-size:1.05rem">Pay once, keep it</h3>
+        <p class="panel__lede" style="margin-top:6px">No renewals and no recurring charges. A rank stays attached to your account.</p>
+      </div>
+      <div class="panel glass reveal" data-lg style="--reveal-delay:60ms">
+        <span class="chip chip--blue" style="margin-bottom:12px">Supporter-first</span>
+        <h3 style="font-size:1.05rem">Funding the worlds</h3>
+        <p class="panel__lede" style="margin-top:6px">Every purchase goes back into hosting, updates and events for the whole community.</p>
+      </div>
+      <div class="panel glass reveal" data-lg style="--reveal-delay:120ms">
+        <span class="chip chip--blue" style="margin-bottom:12px">Heads up</span>
+        <h3 style="font-size:1.05rem">Launching shortly</h3>
+        <p class="panel__lede" style="margin-top:6px">Prices and perks shown are the planned lineup. They may be confirmed when checkout opens.</p>
+      </div>
+    </div>
+
+    <div class="cta-band reveal" style="margin-top:14px;padding:clamp(24px,4vw,40px)">
+      <div class="cta-band__inner">
+        <div>
+          <h2 style="font-size:clamp(1.5rem,3vw,2.2rem)">Play first. Decide later.</h2>
+          <p>The server is live now &mdash; ranks are entirely optional.</p>
+        </div>
+        <div class="cta-band__actions">
+          <button class="ip-button js-copy-ip" type="button" data-copy="<%= data.server.ip %>">
+            <%= data.server.ip %>
+            <span class="ip-button__copy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></span>
+          </button>
+          <a href="/stats" class="btn btn--ghost">Server status</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

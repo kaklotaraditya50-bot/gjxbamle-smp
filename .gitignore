@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.log
+.DS_Store
+
+plugin idea.txt
+
+gjsmp poster.jpeg

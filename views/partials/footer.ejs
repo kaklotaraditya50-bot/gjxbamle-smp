@@ -1,0 +1,81 @@
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-panel glass" data-lg>
+      <div class="footer-glow" aria-hidden="true"></div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-mark"><img src="/img/favicon.png" alt="" width="34" height="34"></span>
+          <div>
+            <h3>GJ SMP</h3>
+            <p>Ten game modes, one persistent world. A Minecraft server built for players who never want to log off.</p>
+            <div class="footer-connect">
+              <a class="social-pill" href="/votes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                Vote daily
+              </a>
+              <a class="social-pill" href="/plugins">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+                Premium plugins
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Play</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/stats">Server stats</a></li>
+            <li><a href="/leaderboard">Leaderboard</a></li>
+            <li><a href="/#game-modes">Game modes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/ranks">Ranks &amp; perks</a></li>
+            <li><a href="/votes">Vote &amp; earn</a></li>
+            <li><a href="https://ogbaazigar-store.vercel.app/" target="_blank" rel="noopener">Plugins</a></li>
+            <% if (isAdmin) { %><li><a href="/api">API docs</a></li><% } %>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="/#join">Join the server</a></li>
+            <li><a href="/votes">Support the server</a></li>
+            <li><a href="/plugins/modernrtp">ModernRtp</a></li>
+            <li><a href="/stats">Live status</a></li>
+          </ul>
+          <div class="footer-connect">
+            <button class="social-pill js-copy-ip" type="button" data-copy="<%= data.server.ip %>">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <%= data.server.ip %>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Copy Righted By Jatin</p>
+        <div class="footer-bottom__meta">
+          <span class="footer-status"><span class="status-dot" aria-hidden="true"></span> Java &amp; Bedrock</span>
+          <% if (isAdmin) { %><a href="/api">API</a><% } %>
+          <a href="/stats">Status</a>
+          <span>Paper <%= data.server.version.split(' ')[1] %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/liquid-glass.js" defer></script>
+<script src="/js/main.js" defer></script>
+<script src="/js/leaderboard.js" defer></script>
+<script type="module" src="/js/analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<%- include('../partials/head') %>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero__inner">
+      <p class="eyebrow">Developers</p>
+      <h1 class="page-title">API &amp; <em>plugin hooks</em></h1>
+      <p class="page-lede">Pull GJ SMP stats into your own tools, dashboards or companion plugin. Read-only REST endpoints for the public data.</p>
+      <div class="page-hero__meta">
+        <span class="chip chip--blue">JSON responses</span>
+        <span class="chip">Rate limited</span>
+        <span class="chip">No key required for public reads</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="docs-layout">
+      <div class="docs-main">
+        <div class="docs-card glass reveal" data-lg>
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg> REST endpoints</h2>
+          <p>All responses are JSON. Public reads are open and require no key.</p>
+          <div class="endpoint-list">
+            <div class="endpoint">
+              <span class="endpoint__method">GET</span>
+              <div class="endpoint__body"><code class="endpoint__path">/api/status</code><span class="endpoint__desc">Server status: online players, TPS, memory, uptime and maintenance.</span></div>
+            </div>
+            <div class="endpoint">
+              <span class="endpoint__method">GET</span>
+              <div class="endpoint__body"><code class="endpoint__path">/api/leaderboard?mode=overall</code><span class="endpoint__desc">Leaderboard rows. Modes: <code>overall</code>, <code>skywars</code>, <code>bedwars</code>, <code>lifesteal</code>, <code>survival</code>, <code>duels</code>, <code>tntrun</code>, <code>tnttag</code>, <code>murder-mystery</code>.</span></div>
+            </div>
+            <div class="endpoint">
+              <span class="endpoint__method">GET</span>
+              <div class="endpoint__body"><code class="endpoint__path">/api/player/:uuid</code><span class="endpoint__desc">Player stats &mdash; requires the companion plugin to be connected.</span></div>
+            </div>
+            <div class="endpoint">
+              <span class="endpoint__method">GET</span>
+              <div class="endpoint__body"><code class="endpoint__path">/api/minigames</code><span class="endpoint__desc">Active minigames with id, name, icon, player count and accent colour.</span></div>
+            </div>
+            <div class="endpoint">
+              <span class="endpoint__method">GET</span>
+              <div class="endpoint__body"><code class="endpoint__path">/api/game/:id</code><span class="endpoint__desc">Full game detail including how-to-play, tips and arena counts.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-card glass reveal" data-lg style="--reveal-delay:60ms">
+          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 8-4 4 4 4M17 8l4 4-4 4M14 4l-4 16"/></svg> Fetch live data</h2>
+          <p>A minimal example you can paste into a browser console, Node script or dashboard widget.</p>
+          <div class="code-wrap">
+            <pre id="apiExample"><code>const API = '/api';
+
+async function getStatus() {
+  const res = await fetch(API + '/status');
+  const data = await res.json();
+  console.log('Online players:', data.onlinePlayers);
+}
+
+async function getLeaderboard(mode) {
+  const res = await fetch(API + '/leaderboard?mode=' + mode);
+  return res.json();
+}</code></pre>
+            <button class="code-copy" type="button" data-copy-target="#apiExample">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              Copy
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="docs-side glass reveal" data-lg style="--reveal-delay:80ms">
+        <h3>At a glance</h3>
+        <p>Everything you need to integrate without the guesswork.</p>
+        <ul>
+          <li>Public read limit <strong>50 / 5 min</strong></li>
+          <li>Format <strong>JSON</strong></li>
+          <li>Auth <strong>None (reads)</strong></li>
+          <li>Base URL <strong>/api</strong></li>
+        </ul>
+        <div class="docs-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+          Rate limits are deliberately generous for dashboards and status widgets. Cache responses for at least 30 seconds.
+        </div>
+        <a href="/stats" class="btn btn--ghost btn--sm btn--block" style="margin-top:14px">View live stats</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

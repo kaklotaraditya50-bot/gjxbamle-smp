@@ -1,0 +1,111 @@
+<%- include('../partials/head') %>
+<%
+  const modes = ['overall', 'skywars', 'bedwars', 'tntrun', 'tnttag', 'hide-and-seek', 'murder-mystery', 'color-blocks', 'survival', 'lifesteal', 'duels'];
+  const modeNames = {
+    overall: 'Overall',
+    skywars: 'SkyWars',
+    bedwars: 'BedWars',
+    tntrun: 'TNTRun',
+    tnttag: 'TNTTag',
+    'hide-and-seek': 'Hide & Seek',
+    'murder-mystery': 'Murder Mystery',
+    'color-blocks': 'Color Blocks',
+    survival: 'Survival',
+    lifesteal: 'Lifesteal',
+    duels: 'Duels'
+  };
+  const top = data.leaderboard.overall[0];
+%>
+
+<section class="page-hero">
+  <div class="container lb-hero">
+    <div class="page-hero__inner">
+      <p class="eyebrow">Hall of fame</p>
+      <h1 class="page-title">The <em>leaderboard</em></h1>
+      <p class="page-lede">Every kill, win and hour played, ranked. Filter by game mode, re-sort by the stat that matters, or search for a name.</p>
+      <div class="page-hero__meta">
+        <span class="chip chip--blue"><%= data.leaderboard.overall.length %> ranked players</span>
+        <span class="chip"><%= Object.keys(data.leaderboard).length %> modes with data</span>
+        <span class="chip">Updated from the live feed</span>
+      </div>
+    </div>
+
+    <% if (top) { %>
+    <div class="lb-spotlight glass reveal" data-lg style="--reveal-delay:120ms">
+      <div class="lb-spotlight__top">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px"><path d="m5 4 3 8 4-5 4 5 3-8"/><path d="M5 20h14"/></svg> Overall #1</span>
+        <span class="lb-spotlight__level">Level <%= top.level %></span>
+      </div>
+      <div class="lb-spotlight__player">
+        <span class="lb-avatar lb-avatar--lg" style="--h:212" aria-hidden="true"><%= top.name.slice(0, 2).toUpperCase() %></span>
+        <div>
+          <strong><%= top.name %></strong>
+          <span><%= top.time %> played</span>
+        </div>
+      </div>
+      <div class="lb-spotlight__stats">
+        <div><strong><%= top.kills.toLocaleString() %></strong><span>Kills</span></div>
+        <div><strong><%= top.wins.toLocaleString() %></strong><span>Wins</span></div>
+        <div><strong><%= top.kd.toFixed(2) %></strong><span>K/D</span></div>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="lb-shell glass reveal" data-lg>
+      <div class="lb-toolbar">
+        <label class="lb-search" for="lbSearch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" id="lbSearch" placeholder="Search player name..." aria-label="Search players by name" autocomplete="off" spellcheck="false">
+        </label>
+        <button class="btn btn--ghost btn--sm lb-reset" id="lbResetBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset
+        </button>
+      </div>
+
+      <div class="lb-modes" id="lbTabs" role="tablist" aria-label="Game mode">
+        <% modes.forEach(function (m) {
+          const label = modeNames[m] || m;
+          const hasData = Object.prototype.hasOwnProperty.call(data.leaderboard, m);
+        %>
+        <button class="lb-tab<%= m === 'overall' ? ' active' : '' %>" type="button" role="tab" aria-selected="<%= m === 'overall' ? 'true' : 'false' %>" data-mode="<%= m %>" data-soon="<%= hasData ? 'false' : 'true' %>"><%= label %></button>
+        <% }); %>
+      </div>
+
+      <div class="lb-cats" id="lbCats" role="group" aria-label="Sort by">
+        <button class="lb-cat active" type="button" data-cat="kills">Kills</button>
+        <button class="lb-cat" type="button" data-cat="wins">Wins</button>
+        <button class="lb-cat" type="button" data-cat="losses">Losses</button>
+        <button class="lb-cat" type="button" data-cat="kd">K/D</button>
+        <button class="lb-cat" type="button" data-cat="playtime">Playtime</button>
+      </div>
+
+      <div class="lb-table-wrap">
+        <table class="lb-table">
+          <thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="lb-cat-th">Kills</th></tr></thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+        <div class="lb-pagination" id="lbPagination">
+          <button class="lb-page-btn" id="lbPrevBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px"><path d="m15 18-6-6 6-6"/></svg>
+            Prev
+          </button>
+          <span class="lb-page-info" id="lbPageInfo">Page 1</span>
+          <button class="lb-page-btn" id="lbNextBtn" type="button">
+            Next
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:12px;height:12px"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-lede" style="max-width:70ch;margin-top:16px;font-size:.8rem">Rankings are drawn from the server's recorded match data. Hide &amp; Seek and Color Blocks are listed but will appear here once their seasons record stats.</p>
+  </div>
+</section>
+
+<script id="lbDataStore" type="application/json"><%- JSON.stringify(data.leaderboard) %></script>
+<%- include('../partials/footer') %>

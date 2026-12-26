@@ -1,0 +1,169 @@
+<%- include('../partials/head') %>
+<%
+  const s = data.status;
+  const isNum = function (v) { return typeof v === 'number' && Number.isFinite(v); };
+  const fmt = function (v) { return v === '-' || v === null || v === undefined || v === '' ? '—' : v; };
+  const memKnown = isNum(s.memoryUsed) && isNum(s.memoryTotal);
+  const hasMaintenance = s.maintenance && s.maintenance.scheduled && s.maintenance.scheduled !== 'None' && s.maintenance.scheduled !== '-';
+  function worldIcon(name) {
+    const game = data.games.find(function (g) { return g.name === name; });
+    return game && game.icon && game.icon.startsWith('/') ? game.icon : null;
+  }
+%>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero__inner">
+      <p class="eyebrow">Live telemetry</p>
+      <h1 class="page-title">Server <em>statistics</em></h1>
+      <p class="page-lede">A clear look under the hood of GJ SMP &mdash; players, performance and every world currently running. Data is served straight from the server feed.</p>
+      <div class="page-hero__meta">
+        <span class="chip chip--blue"><span class="status-dot" aria-hidden="true"></span> <%= data.server.name %></span>
+        <span class="chip">Paper <%= data.server.version.split(' ')[1] %></span>
+        <span class="chip">Launched <%= data.server.launched %></span>
+        <span class="chip"><%= data.worlds.length %> worlds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="stat-grid">
+      <div class="stat-tile glass spotlight-card reveal" data-lg>
+        <div class="stat-tile__top">
+          <span class="stat-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="stat-tile__tag">Live</span>
+        </div>
+        <div class="stat-tile__value"><span class="stat-dot" aria-hidden="true"></span><%= fmt(s.onlinePlayers) %></div>
+        <div class="stat-tile__label">Online players</div>
+        <div class="stat-tile__foot">Peak today: <%= fmt(s.peakToday) %></div>
+      </div>
+
+      <div class="stat-tile glass spotlight-card reveal" data-lg style="--reveal-delay:60ms">
+        <div class="stat-tile__top">
+          <span class="stat-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="stat-tile__tag">30 days</span>
+        </div>
+        <div class="stat-tile__value"><%= fmt(s.uptime30d) %><% if (isNum(s.uptime30d)) { %><small>%</small><% } %></div>
+        <div class="stat-tile__label">Uptime</div>
+        <div class="stat-tile__foot">Since restart: <%= fmt(s.uptimeDuration) %></div>
+      </div>
+
+      <div class="stat-tile glass spotlight-card reveal" data-lg style="--reveal-delay:120ms">
+        <div class="stat-tile__top">
+          <span class="stat-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></span>
+          <span class="stat-tile__tag">Real-time</span>
+        </div>
+        <div class="stat-tile__value" data-count="<%= isNum(s.tps) ? s.tps : '' %>"><%= fmt(s.tps) %></div>
+        <div class="stat-tile__label">Ticks per second</div>
+        <div class="stat-tile__foot">Target is 20.0 TPS</div>
+      </div>
+
+      <div class="stat-tile glass spotlight-card reveal" data-lg style="--reveal-delay:180ms">
+        <div class="stat-tile__top">
+          <span class="stat-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
+          <span class="stat-tile__tag">Heap</span>
+        </div>
+        <div class="stat-tile__value"><%= fmt(s.memoryUsed) %><% if (isNum(s.memoryUsed)) { %><small>%</small><% } %></div>
+        <div class="stat-tile__label">Memory used</div>
+        <div class="stat-tile__foot"><% if (memKnown) { %><%= (s.memoryTotal * s.memoryUsed / 100).toFixed(1) %> / <%= s.memoryTotal %> GB<% } else { %>Allocated heap utilisation<% } %></div>
+      </div>
+
+      <div class="stat-tile glass spotlight-card reveal" data-lg style="--reveal-delay:240ms">
+        <div class="stat-tile__top">
+          <span class="stat-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/></svg></span>
+          <span class="stat-tile__tag">All worlds</span>
+        </div>
+        <div class="stat-tile__value"><%= isNum(s.entities) ? s.entities.toLocaleString() : fmt(s.entities) %></div>
+        <div class="stat-tile__label">Entities</div>
+        <div class="stat-tile__foot">Mobs, items and projectiles</div>
+      </div>
+
+      <div class="stat-tile glass spotlight-card reveal" data-lg style="--reveal-delay:300ms">
+        <div class="stat-tile__top">
+          <span class="stat-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg></span>
+          <span class="stat-tile__tag">CPU</span>
+        </div>
+        <div class="stat-tile__value"><%= fmt(s.cpuLoad) %><% if (isNum(s.cpuLoad)) { %><small>%</small><% } %></div>
+        <div class="stat-tile__label">Processor load</div>
+        <div class="stat-tile__foot">Host node utilisation</div>
+      </div>
+    </div>
+
+    <div class="maintenance reveal" style="--reveal-delay:80ms">
+      <span class="maintenance__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L3 18v3h3l6.1-6.1a4 4 0 0 0 5.6-5.6l-2.8 2.8-2.1-2.1 2.9-2.7Z"/></svg></span>
+      <span class="maintenance__text">
+        <% if (hasMaintenance) { %>
+        Next maintenance: <strong><%= s.maintenance.scheduled %></strong> &mdash; about <%= fmt(s.maintenance.duration) %>.
+        <% } else { %>
+        <strong>No maintenance scheduled.</strong> All worlds are running normally.
+        <% } %>
+      </span>
+      <div class="maintenance__bar" role="progressbar" aria-label="Maintenance window progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= isNum(s.maintenance.progress) ? s.maintenance.progress : 0 %>">
+        <div class="maintenance__fill" style="width:<%= isNum(s.maintenance.progress) ? s.maintenance.progress : 0 %>%"></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <div class="panel glass reveal" data-lg>
+        <div class="panel__head">
+          <h2 class="panel__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.9 5.8 3.9 9S14.5 18.3 12 21c-2.5-2.7-3.9-5.8-3.9-9S9.5 5.7 12 3Z"/></svg>
+            Worlds
+          </h2>
+          <span class="panel__hint"><%= data.worlds.length %> online</span>
+        </div>
+        <div class="world-list">
+          <% data.worlds.forEach(function (w) { var icon = worldIcon(w.name); %>
+          <div class="world-row">
+            <span class="world-row__icon">
+              <% if (icon) { %><img src="<%= icon %>" alt="" width="21" height="21" loading="lazy"><% } else { %><span aria-hidden="true">&#9670;</span><% } %>
+            </span>
+            <span class="world-row__name"><%= w.name %></span>
+            <span class="world-row__players"><span class="status-dot" aria-hidden="true"></span><%= w.players %></span>
+          </div>
+          <% }); %>
+        </div>
+      </div>
+
+      <div class="panel glass reveal" data-lg style="--reveal-delay:80ms">
+        <div class="panel__head">
+          <h2 class="panel__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Quick info
+          </h2>
+          <span class="panel__hint">Server</span>
+        </div>
+        <ul class="info-list">
+          <li>Software <strong>Paper <%= data.server.version.split(' ')[1] %></strong></li>
+          <li>First launched <strong><%= data.server.launched %></strong></li>
+          <li>Unique players <strong><%= fmt(data.server.uniquePlayers) %></strong></li>
+          <li>Current players <strong><%= fmt(data.status.onlinePlayers) %></strong></li>
+          <li>Staff online <strong><%= data.server.activeStaff %></strong></li>
+          <li>Supported versions <strong>1.8 &ndash; 26.x</strong></li>
+          <li>Geyser (Bedrock) <strong>Supported</strong></li>
+          <li>Address <strong><%= data.server.ip %></strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-band reveal" style="margin-top:14px;padding:clamp(24px,4vw,40px)">
+      <div class="cta-band__inner">
+        <div>
+          <h2 style="font-size:clamp(1.5rem,3vw,2.2rem)">Numbers look healthy. Come add to them.</h2>
+          <p>Every world is one login away. Copy the address and jump in.</p>
+        </div>
+        <div class="cta-band__actions">
+          <button class="ip-button js-copy-ip" type="button" data-copy="<%= data.server.ip %>">
+            <%= data.server.ip %>
+            <span class="ip-button__copy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></span>
+          </button>
+          <a href="/leaderboard" class="btn btn--ghost">Leaderboard</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
